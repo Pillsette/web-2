@@ -4,9 +4,9 @@
 # ------------------------------------------------------------
 
 title: Pillsette
-tagline: Medication management for complex medication regimens
+tagline: A seamless system for complex medication regimens
 description: >-
-  Pillsette is building medication management for people who take several
+  Pillsette is building a medication management system for people who take several
   medications a day. Join the waitlist for updates, user tests and first access
   to our alpha program.
 url: "https://pillsette.com"   # your live domain, no trailing slash
@@ -21,8 +21,8 @@ email: hello@pillsette.com
 social:
   name: Pillsette
   links:
-    linkedin: ""     # e.g. https://www.linkedin.com/company/pillsette
-    instagram: ""    # e.g. https://www.instagram.com/pillsette
+    linkedin: https://www.linkedin.com/company/pillsette    # e.g. https://www.linkedin.com/company/pillsette
+    instagram: https://www.instagram.com/pillsette/    # e.g. https://www.instagram.com/pillsette
     x: ""            # e.g. https://x.com/pillsette
     tiktok: ""       # e.g. https://www.tiktok.com/@pillsette
 twitter:
@@ -33,14 +33,14 @@ legal_name: Pillsette Technologies Inc.
 # ---------------- Tracking ----------------
 # Paste your IDs here. Nothing loads while an ID is empty.
 analytics:
-  ga4_id: ""             # e.g. G-XXXXXXXXXX
-  meta_pixel_id: ""      # e.g. 123456789012345
+  ga4_id: G-3Q55H62E60             # e.g. G-XXXXXXXXXX
+  meta_pixel_id: 1368091478622185      # e.g. 123456789012345
   require_consent: true  # show a small banner; tags load only after "Accept"
 
 # ---------------- Waitlist (Loops) ----------------
 # Loops > Forms > Settings > Form Endpoint. Paste only the ID at the end of the URL.
 loops:
-  form_id: ""            # e.g. clxxxxxxxxxxxxxxxxxxxxxxx
+  form_id: cmqy0iekz050z0jwxsczadvz5            # e.g. clxxxxxxxxxxxxxxxxxxxxxxx
   user_group: "Website waitlist"
   mailing_list_ids: ""   # optional, comma separated public list IDs
 
