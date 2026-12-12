@@ -40,7 +40,7 @@
 - id: caregivers
   number: "02"
   label: Caregivers
-  title: I care for someone who does
+  title: I care for someone who takes medication
   card_text: Support for family members and carers keeping track of someone else's doses.
   intro: Short reads for family members and carers keeping track of someone else's doses.
   image: https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&w=1200&q=70
