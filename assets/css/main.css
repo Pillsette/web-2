@@ -249,7 +249,7 @@ section{scroll-margin-top:16px}
 @media (max-width:720px){
   :root{--section:72px}
   body{font-size:16px}
-  .wrap,.narrow{padding:0 24px}
+  .wrap,.narrow{padding-left:24px;padding-right:24px}
   .site-header .wrap{min-height:68px}
   .logo img{height:34px}
   .toggle{display:flex}
