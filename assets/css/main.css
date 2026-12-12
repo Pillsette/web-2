@@ -65,9 +65,9 @@ section{scroll-margin-top:16px}
 
 /* hero */
 .hero{padding:112px 0 72px}
-.hero .lead{margin-top:24px;max-width:720px}
+.hero .lead{margin-top:24px}
 .page-hero{padding:96px 0 56px}
-.page-hero .lead{max-width:640px}
+.page-hero .lead{max-width:none}
 
 /* cards and grids */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -219,7 +219,7 @@ section{scroll-margin-top:16px}
 .chart ol li::before{content:counter(r);font:700 22px/1 Barlow,sans-serif;color:var(--red);width:22px}
 .shows{display:flex;flex-direction:column;gap:10px;border-top:1.5px solid var(--line);padding-top:20px}
 .shows p{margin:0}
-.shows .txt{font-size:19px;line-height:1.6;max-width:900px}
+.shows .txt{font-size:19px;line-height:1.6}
 .survey-section{display:flex;flex-direction:column;gap:28px}
 
 /* footer */
