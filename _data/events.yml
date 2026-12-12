@@ -13,12 +13,11 @@
 
 - id: designing-for-2030
   title: Designing for 2030
-  subtitle: Creating products, spaces and tech for Canada's aging population
+  subtitle: Creating Products, Spaces and Tech for Canada's Aging Population
   category: signature
   series: DesignTO   # optional short name shown after the title on the home page
   label: Signature event · DesignTO Festival 2027
-  date: 2027-01-31   # TODO: put the real date from Luma here, then delete date_tbc
-  date_tbc: true     # shows "Date to be confirmed" and skips calendar link and schema
+  date: 2027-01-22   # TODO: put the real date from Luma here, then delete date_tbc
   start: "14:00"
   end: "15:30"
   online: false
