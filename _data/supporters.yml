@@ -1,27 +1,27 @@
 # Shown in 2 rows of 4 on desktop. Add a logo file to /assets/img/supporters/
 # and set logo: to show it instead of the name. url is optional.
-- name: H2i
-  logo: ""
-  url: ""
+- name: Health Innovation Hub
+  logo: /assets/img/supporters/h2i.png
+  url: https://h2i.utoronto.ca/
 - name: CABHI
   full_name: Centre for Aging + Brain Health Innovation
-  logo: ""
-  url: ""
+  logo: /assets/img/supporters/cabhi.webp
+  url: https://www.cabhi.com/
 - name: Life Sciences Central
-  logo: ""
-  url: ""
+  logo: /assets/img/supporters/LSC.webp
+  url: https://lifesciencescentral.ca/
 - name: Black Founders Network
-  logo: ""
+  logo: /assets/img/supporters/bfn.png
   url: ""
 - name: Lab2Market
-  logo: ""
+  logo: /assets/img/supporters/l2m.webp
   url: ""
 - name: Innovation Factory
-  logo: ""
-  url: ""
+  logo: /assets/img/supporters/iF.webp
+  url: https://innovationfactory.ca/
 - name: Onshape Startup Program
-  logo: ""
+  logo: /assets/img/supporters/onshape.png
   url: ""
 - name: Intellectual Property Ontario
-  logo: ""
-  url: ""
+  logo: /assets/img/supporters/IPON.webp
+  url: https://ip-ontario.ca/
