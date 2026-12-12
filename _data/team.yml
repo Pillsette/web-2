@@ -1,16 +1,16 @@
 # Co-founders on the About page. Add a square photo to /assets/img/team/ and set photo:.
 - name: Chuma Asuzu
-  role: Co-founder
+  role: Co-founder & CEO
   initials: CA
-  photo: ""
+  photo: /assets/img/team/chuma.jpg
   linkedin: ""
 - name: Opeoluwa Iyi-Kuyoro
-  role: Co-founder
+  role: Co-founder & CTO
   initials: OI
-  photo: ""
+  photo: /assets/img/team/ope.jpg
   linkedin: ""
 - name: Emmanuel Ahanmisi
-  role: Co-founder
+  role: Co-founder & COO
   initials: EA
-  photo: ""
+  photo: /assets/img/team/emmanuel.jpg
   linkedin: ""
