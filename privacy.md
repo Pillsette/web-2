@@ -13,8 +13,8 @@ Pillsette Technologies Inc. ("Pillsette", "we") runs this website. This page exp
 ## What we collect
 
 - **Waitlist sign-ups.** When you join the waitlist we collect your email address, your first name if you give it, and which page you signed up from. We use [Loops](https://loops.so) to store this and send email. We email you to confirm before adding you.
-- **Analytics and advertising cookies.** If you choose "Accept", we use Google Analytics to understand which pages are useful and the Meta Pixel to measure our ads. If you choose "No thanks", these tools do not load.
-- **Your reading progress on our paths** is saved only in your own browser, so the site can tick off what you've read. We don't receive it.
+- **Analytics and advertising cookies.** If you choose "Accept", we use Google Analytics to understand which pages are useful and the Meta Pixel to measure user engagement from any ads. If you choose "No thanks", these tools do not load.
+- **Your reading progress on our paths** is saved only in your own browser, so the website can tick off what you've read. We don't receive it in any form.
 
 ## How we use it
 
@@ -22,7 +22,7 @@ We use your email to send updates, invitations to user tests and our alpha progr
 
 ## Health information
 
-Please don't send us health information through this website. Nothing on this site is medical advice.
+Please do not send us health information through this website. We do not provide medical advice, please consult your physician or care provider.
 
 ## Contact
 
