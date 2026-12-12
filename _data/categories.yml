@@ -1,0 +1,10 @@
+# Blog categories. Use the slug in a post's front matter: category: interview-lessons
+# Each category also needs a page in blog/<slug>.md (copy an existing one).
+- slug: interview-lessons
+  name: Interview lessons
+- slug: event-recaps
+  name: Event recaps
+- slug: building-pillsette
+  name: Building Pillsette
+- slug: medication-tips
+  name: Medication tips

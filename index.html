@@ -1,0 +1,60 @@
+---
+layout: default
+title: Medication management for complex medication regimens
+description: >-
+  Managing several medications shouldn't be a second job. Pillsette is building
+  medication management for people with complex medication regimens. Join the
+  waitlist for updates, user tests and our alpha program.
+---
+<section class="hero">
+  <div class="wrap">
+    <h1 class="h">Managing several medications shouldn't be a second job</h1>
+    <p class="lead muted">Pillsette is building medication management for complex medication regimens. Start with what fits you.</p>
+  </div>
+</section>
+
+<section class="paths" id="paths" aria-label="Choose your path">
+  <div class="wrap grid3">
+    {%- for p in site.data.paths %}
+    <a class="card" href="{{ '/paths/' | append: p.id | append: '/' | relative_url }}">
+      {%- if p.image %}<img class="photo" src="{{ p.image }}" alt="{{ p.image_alt }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="1200" height="900">{% endif %}
+      <h2 class="h">{{ p.title }}</h2>
+      <p class="muted">{{ p.card_text }}</p>
+      <span class="more">Start the path →</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="band-orange stat" id="stat" aria-label="Survey finding">
+  <div class="wrap">
+    <p class="h big" aria-hidden="true">11%</p>
+    <div class="stat-text"><p><span class="sr">11% </span>of 236 people we surveyed always remember their medication.</p><a href="{{ '/survey/' | relative_url }}">See the survey results →</a></div>
+  </div>
+</section>
+
+<section class="section stories" id="stories" aria-labelledby="stories-title">
+  <div class="wrap">
+    <div class="head"><h2 class="h h2" id="stories-title">Latest stories</h2><a class="more" href="{{ '/blog/' | relative_url }}">All stories →</a></div>
+    <div class="grid3">
+      {%- for post in site.posts limit:3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign evs = site.data.events | sort: "date" -%}
+{%- assign next = nil -%}
+{%- for e in evs -%}{%- assign d = e.date | date: '%Y-%m-%d' -%}{%- if d >= today -%}{%- assign next = e -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if next %}
+<div class="wrap">
+  <a class="event-strip" href="{{ next.url | default: '/events/' }}" rel="noopener">
+    <p class="label">Next event</p>
+    <p class="h">{{ next.title }}{% if next.series %} · {{ next.series }}{% endif %}</p>
+    <span>{% if next.date_tbc %}Date to be confirmed{% else %}{{ next.date | date: '%b %-d, %Y' }}{% endif %} · {{ next.city | default: 'Online' }} →</span>
+  </a>
+</div>
+{%- endif %}
+
+{% include supporters.html %}
+{% include join.html source="home" %}

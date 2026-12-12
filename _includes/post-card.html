@@ -1,0 +1,12 @@
+{%- assign p = include.post -%}
+{%- assign cat = site.data.categories | where: "slug", p.category | first -%}
+<a class="card" href="{{ p.url | relative_url }}">
+  {%- if p.image %}
+  <img class="photo photo-32" src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: '' }}" loading="lazy" width="600" height="400">
+  {%- else %}
+  <div class="photo photo-32 slot" aria-hidden="true"></div>
+  {%- endif %}
+  <p class="label">{{ cat.name | default: p.category }}</p>
+  <{{ include.h | default: 'h3' }}>{{ p.title }}</{{ include.h | default: 'h3' }}>
+  <p class="muted small">{{ p.author }} · {% include read-time.html content=p.content %}</p>
+</a>

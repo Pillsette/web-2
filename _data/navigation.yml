@@ -1,0 +1,9 @@
+# Main menu. Paths are intentionally not listed here.
+- title: Events
+  url: /events/
+- title: Blog
+  url: /blog/
+- title: Survey
+  url: /survey/
+- title: About
+  url: /about/

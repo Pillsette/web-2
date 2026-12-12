@@ -1,0 +1,90 @@
+# ------------------------------------------------------------
+# Curated paths. Order here = order on the home page.
+# Each path also needs a tiny file in _paths/<id>.md (copy an existing one).
+# Paths are NOT in the menu or footer: people reach them from the home cards.
+#
+# steps:   post slugs in reading order (the file name without the date,
+#          e.g. _posts/2026-12-10-what-236-people-told-us.md -> what-236-people-told-us).
+#          A slug with no published post yet is shown as "Coming soon".
+# events:  event categories (signature, webinar, attended) or event ids to list.
+# stat:    one survey number for the orange band.
+# faq:     question/answer pairs, shown as "Quick answers" with FAQPage schema.
+# ------------------------------------------------------------
+
+- id: working-adults
+  number: "01"
+  label: Working adults
+  title: I manage several medications around work
+  card_text: Tips, interview lessons and tools for busy adults with multiple chronic conditions.
+  intro: Short reads for busy adults balancing work with several chronic conditions.
+  image: https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1200&q=70
+  image_alt: Woman working on a laptop
+  join_heading: Busy schedule? Help us design for it.
+  stat:
+    value: "30%"
+    text: of people we surveyed say remembering their medication varies a lot day to day. Work was the most common reason for missed doses.
+  steps:
+    - what-236-people-told-us-about-managing-medication
+    - why-as-needed-medication-is-harder-to-track
+    - why-we-design-for-complex-medication-regimens
+  events_heading: Events for working adults
+  events: [webinar, signature]
+  faq:
+    - q: Why is it hard to take medication on time around a work day?
+      a: In our survey of 236 people, work was the most common reason for missed doses, followed by changes to routine, how often doses are due, food requirements and focus. Busy days break the routines that reminders depend on.
+    - q: Who is Pillsette for?
+      a: Pillsette is for people who manage several medications a day, especially busy working adults with more than one chronic condition, older adults and caregivers.
+    - q: How can I try Pillsette?
+      a: Join the waitlist. We invite people on the waitlist to user tests and to our alpha program.
+
+- id: caregivers
+  number: "02"
+  label: Caregivers
+  title: I care for someone who does
+  card_text: Support for family members and carers keeping track of someone else's doses.
+  intro: Short reads for family members and carers keeping track of someone else's doses.
+  image: https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&w=1200&q=70
+  image_alt: Caregiver sitting with an older couple
+  join_heading: Caregivers can test Pillsette too.
+  stat:
+    value: "8%"
+    text: of the 236 people in our survey were caregivers.
+  steps:
+    - what-236-people-told-us-about-managing-medication
+    - why-as-needed-medication-is-harder-to-track
+    - designing-for-2030-at-designto
+  events_heading: Events for caregivers
+  events: [signature, webinar]
+  faq:
+    - q: How common is it to manage medication for someone else?
+      a: In our survey of 236 people, 8% were caregivers managing medication for someone else, alongside the 92% who take medication themselves.
+    - q: What makes someone else's medication hard to track?
+      a: Changes are common. Two-thirds of people we surveyed had been asked to start, stop or change a medication, and 3 in 5 take as-needed medication, which follows no fixed schedule.
+    - q: Can caregivers join the Pillsette waitlist?
+      a: Yes. Caregivers are welcome in our user tests and alpha program.
+
+- id: aging-in-place
+  number: "03"
+  label: Aging in place
+  title: I want to stay independent as I age
+  card_text: Aging in place, from our events with partners like CABHI.
+  intro: Short reads on aging in place and managing medication at home.
+  image: https://images.unsplash.com/photo-1587556930720-58ec521056a5?auto=format&fit=crop&w=1200&q=70
+  image_alt: Older woman wearing glasses
+  join_heading: Help us design for aging in place.
+  stat:
+    value: "29%"
+    text: of people we surveyed take 7 or more medications every day.
+  steps:
+    - designing-for-2030-at-designto
+    - what-236-people-told-us-about-managing-medication
+    - why-we-design-for-complex-medication-regimens
+  events_heading: Events on aging in place
+  events: [signature, attended]
+  faq:
+    - q: What does aging in place mean?
+      a: Aging in place means living safely and independently in your own home and community as you get older, rather than moving into care.
+    - q: Why does medication matter for aging in place?
+      a: Many older adults take several medications a day, and the routine changes often. Managing it well at home is part of staying independent.
+    - q: What is Pillsette doing about it?
+      a: Pillsette started from doctoral research at the University of Toronto on memory and product design with older adults. We co-host events like Designing for 2030 with CABHI and test our ideas with people on our waitlist.

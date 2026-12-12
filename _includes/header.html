@@ -1,0 +1,16 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Pillsette home"><img src="{{ site.logo | relative_url }}" alt="Pillsette" width="101" height="40"></a>
+    <button class="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2520" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      {%- for item in site.data.navigation %}
+      {%- assign active = false -%}
+      {%- if page.url contains item.url -%}{%- assign active = true -%}{%- endif -%}
+      {%- if item.url == '/blog/' and page.collection == 'posts' -%}{%- assign active = true -%}{%- endif %}
+      <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+      <a class="btn" href="{{ '/about/#join' | relative_url }}">Join the waitlist</a>
+    </nav>
+  </div>
+</header>

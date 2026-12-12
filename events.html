@@ -1,0 +1,83 @@
+---
+layout: default
+title: Events
+description: >-
+  Talks, webinars and workshops from Pillsette on aging, caregiving and complex
+  medication regimens, including our DesignTO signature event Designing for 2030.
+permalink: /events/
+---
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign evs = site.data.events | sort: "date" -%}
+{%- assign upcoming = "" | split: "" -%}{%- assign past = "" | split: "" -%}
+{%- for e in evs -%}{%- assign d = e.date | date: '%Y-%m-%d' -%}{%- if d >= today -%}{%- assign upcoming = upcoming | push: e -%}{%- else -%}{%- assign past = past | unshift: e -%}{%- endif -%}{%- endfor -%}
+{%- assign featured = upcoming | where: "featured", true | first -%}
+
+<section class="page-hero">
+  <div class="wrap stack">
+    <h1 class="h">Events</h1>
+    <p class="lead muted">Talks, webinars and workshops on aging, caregiving and complex medication regimens.</p>
+    <div class="chips js-filter" role="group" aria-label="Filter events" style="margin-top:8px">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      {%- for c in site.data.event_categories %}<button type="button" class="chip" aria-pressed="false" data-filter="{{ c.slug }}">{{ c.name }}</button>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if featured %}
+<section class="wrap" style="padding-bottom:112px" data-cat="{{ featured.category }}" data-date="{{ featured.date | date: '%Y-%m-%d' }}">
+  <article class="feature">
+    <div class="art{% if featured.image != '' and featured.image %} has-img{% endif %}">
+      {%- if featured.image != '' and featured.image %}<img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt }}">{% else %}<p aria-hidden="true">{{ featured.title }}</p>{% endif %}
+    </div>
+    <div class="info">
+      <p class="label">{{ featured.label }}</p>
+      <h2 class="h" style="font-size:40px">{{ featured.title }}</h2>
+      {%- if featured.subtitle %}<p style="font-size:18px;font-weight:600">{{ featured.subtitle }}</p>{% endif %}
+      <p class="muted" style="font-size:18px">{{ featured.description }}</p>
+      <p style="font-weight:600">{% if featured.date_tbc %}Date to be confirmed{% else %}{{ featured.date | date: '%A, %B %-d, %Y' }}{% endif %}{% if featured.start %} · {{ featured.start | prepend: '2000-01-01 ' | date: '%-I:%M %p' }}{% endif %}{% if featured.venue %} · {{ featured.venue }}{% endif %}</p>
+      <div class="btn-row">
+        {%- if featured.url %}<a class="btn" href="{{ featured.url }}?utm_source=pillsette.com&utm_medium=website&utm_campaign={{ featured.id }}" rel="noopener">{{ featured.cta | default: 'Register' }}</a>{% endif %}
+        {%- unless featured.date_tbc %}<a class="btn2" href="{% include gcal-link.html event=featured %}" rel="noopener">Add to calendar</a>{% endunless %}
+      </div>
+    </div>
+  </article>
+</section>
+{% include event-schema.html event=featured %}
+{%- endif %}
+
+<section class="wrap" style="padding-bottom:112px" aria-labelledby="up-title">
+  <h2 class="h" id="up-title" style="font-size:44px;margin-bottom:28px">Coming up</h2>
+  <ol class="rows js-upcoming">
+    {%- for e in upcoming %}{% unless featured and e.id == featured.id %}{% include event-row.html event=e %}{% include event-schema.html event=e %}{% endunless %}{% endfor %}
+  </ol>
+  {%- assign rest = upcoming.size -%}{%- if featured -%}{%- assign rest = rest | minus: 1 -%}{%- endif %}
+  <p class="muted js-empty"{% if rest > 0 %} hidden{% endif %}>Nothing else is scheduled yet. <a href="#join">Join the waitlist</a> and we'll invite you.</p>
+</section>
+
+{%- if past.size > 0 %}
+<section class="band-sand" aria-labelledby="past-title">
+  <div class="wrap">
+    <h2 class="h" id="past-title" style="font-size:44px;margin-bottom:36px">Past events</h2>
+    <div class="grid-auto js-past">
+      {%- for e in past %}
+      {%- assign ec = site.data.event_categories | where: "slug", e.category | first -%}
+      {%- assign recap = nil -%}{%- if e.recap and e.recap != "" -%}{%- assign recap = site.posts | where: "slug", e.recap | first -%}{%- endif -%}
+      {%- capture href -%}{% if recap %}{{ recap.url | relative_url }}{% elsif e.recording and e.recording != "" %}{{ e.recording }}{% else %}{{ e.url }}{% endif %}{%- endcapture %}
+      <a class="card" href="{{ href }}" data-cat="{{ e.category }}">
+        {%- if e.image and e.image != "" %}<img class="photo photo-32" src="{{ e.image | relative_url }}" alt="{{ e.image_alt }}" loading="lazy">{% else %}<div class="photo photo-32 slot" aria-hidden="true"></div>{% endif %}
+        <p class="label">{{ ec.label }} · {{ e.date | date: '%b %Y' }}</p>
+        <h3>{{ e.title }}</h3>
+        <span class="more">{% if recap %}Read the recap{% elsif e.recording and e.recording != "" %}Watch the recording{% else %}Details{% endif %} →</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+  <h2 class="h" style="font-size:32px">Want Pillsette at your event?</h2>
+  <a class="btn2" href="mailto:{{ site.email }}?subject=Speaking%20invitation">Invite us to speak</a>
+</section>
+
+{% include join.html heading="Get event invites first." source="events" %}

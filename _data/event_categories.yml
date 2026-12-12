@@ -1,0 +1,9 @@
+- slug: signature
+  name: Signature events
+  label: Signature event
+- slug: webinar
+  name: Webinars
+  label: Webinar
+- slug: attended
+  name: Where we'll be
+  label: Where we'll be

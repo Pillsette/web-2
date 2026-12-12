@@ -1,0 +1,14 @@
+<section class="section-b" id="supporters" aria-labelledby="supporters-title">
+  <div class="wrap">
+    <p class="label center" id="supporters-title" style="margin-bottom:28px">Supported by</p>
+    <div class="logos">
+      {%- for s in site.data.supporters %}
+      {%- capture inner -%}{%- if s.logo != "" and s.logo -%}<img src="{{ s.logo | relative_url }}" alt="{{ s.full_name | default: s.name }}" loading="lazy">{%- else -%}{{ s.name }}{%- endif -%}{%- endcapture -%}
+      {%- if s.url != "" and s.url %}<a href="{{ s.url }}" rel="noopener"{% if s.full_name %} title="{{ s.full_name }}"{% endif %}>{{ inner }}</a>{% else %}<div{% if s.full_name %} title="{{ s.full_name }}"{% endif %}>{{ inner }}</div>{% endif %}
+      {%- endfor %}
+    </div>
+    {%- if include.contact %}
+    <p class="center" style="margin:44px 0 0">Press, partnerships or research: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    {%- endif %}
+  </div>
+</section>

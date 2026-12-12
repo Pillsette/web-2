@@ -1,0 +1,22 @@
+{%- assign e = include.event -%}
+{%- unless e.date_tbc -%}
+{%- assign d = e.date | date: '%Y-%m-%d' -%}
+{%- capture s_raw -%}{{ d }} {{ e.start | default: '00:00' }}{%- endcapture -%}
+{%- capture e_raw -%}{{ d }} {{ e.end | default: e.start | default: '00:00' }}{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ e.title | jsonify }},
+  "description": {{ e.description | strip | jsonify }},
+  "startDate": "{% if e.start %}{{ s_raw | date: '%Y-%m-%dT%H:%M:%S%:z' }}{% else %}{{ d }}{% endif %}",
+  {%- if e.end %}"endDate": "{{ e_raw | date: '%Y-%m-%dT%H:%M:%S%:z' }}",{% endif %}
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "{% if e.online %}https://schema.org/OnlineEventAttendanceMode{% else %}https://schema.org/OfflineEventAttendanceMode{% endif %}",
+  "location": {% if e.online %}{"@type": "VirtualLocation", "url": {{ e.url | jsonify }}}{% else %}{"@type": "Place", "name": {{ e.venue | jsonify }}, "address": {{ e.address | default: e.city | jsonify }}}{% endif %},
+  "organizer": {"@id": "{{ site.url }}/#organization"},
+  {%- if e.url %}"offers": {"@type": "Offer", "url": {{ e.url | jsonify }}, "price": "0", "priceCurrency": "CAD", "availability": "https://schema.org/InStock"},{% endif %}
+  "url": {{ e.url | default: page.url | jsonify }}
+}
+</script>
+{%- endunless -%}

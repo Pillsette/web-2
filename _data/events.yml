@@ -1,0 +1,64 @@
+# ------------------------------------------------------------
+# Events. Newest or soonest first is not required: the site sorts by date.
+#
+# category:  signature | webinar | attended
+# date:      YYYY-MM-DD (first day). Events whose date has passed move to
+#            "Past events" automatically (at build time and in the browser).
+# start/end: 24h local Toronto time, e.g. "14:00". Used for schema and calendar links.
+# featured:  true shows the event in the large card at the top (first upcoming one wins).
+# recap:     slug of a blog post recap, shown on past events.
+# recording: link to a webinar recording, shown on past events.
+# date_tbc:  true while the date is not final (hides the date, calendar link and schema).
+# ------------------------------------------------------------
+
+- id: designing-for-2030
+  title: Designing for 2030
+  subtitle: Creating products, spaces and tech for Canada's aging population
+  category: signature
+  series: DesignTO   # optional short name shown after the title on the home page
+  label: Signature event · DesignTO Festival 2027
+  date: 2027-01-31   # TODO: put the real date from Luma here, then delete date_tbc
+  date_tbc: true     # shows "Date to be confirmed" and skips calendar link and schema
+  start: "14:00"
+  end: "15:30"
+  online: false
+  venue: Toronto Public Library, Lillian H. Smith Branch
+  address: 239 College St, Toronto, ON M5T 1R5
+  city: Toronto
+  description: >-
+    Design strategies that help older adults age in place safely and
+    independently. A keynote, a multidisciplinary panel, an interactive design
+    session and networking, for designers, healthcare practitioners, caregivers
+    and innovators. Co-hosted with the Centre for Aging + Brain Health Innovation (CABHI).
+  url: https://luma.com/26ar1aey
+  cta: Register on Luma
+  image: ""
+  featured: true
+
+# Copy this block for a webinar:
+# - id: lunchtime-webinar-example
+#   title: "Webinar title"
+#   category: webinar
+#   label: Webinar · Online
+#   date: 2027-03-04
+#   start: "12:00"
+#   end: "12:45"
+#   online: true
+#   city: Online
+#   description: "One or two sentences."
+#   url: https://luma.com/your-event
+#   cta: Register
+#   recording: ""
+
+# Copy this block for an event you attend or speak at:
+# - id: conference-example
+#   title: "Conference name"
+#   category: attended
+#   label: Where we'll be
+#   date: 2027-04-10
+#   online: false
+#   venue: "Venue"
+#   city: "City"
+#   url: https://example.com
+#   cta: Details
+#   recap: ""

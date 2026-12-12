@@ -1,0 +1,88 @@
+---
+layout: default
+title: "Survey results: understanding medication management"
+description: >-
+  Results from Pillsette's 2026 survey of 236 people on medication management:
+  only 11% always remember their medication, half take 3 to 6 a day, and 3 in 5
+  take as-needed medication.
+permalink: /survey/
+---
+{%- assign s = site.data.survey -%}
+<section class="wrap split" style="padding-top:96px;padding-bottom:72px;align-items:end;gap:48px 80px">
+  <div class="stack">
+    <p class="label">{{ s.label }}</p>
+    <h1 class="h">{{ s.title }}</h1>
+    <p class="lead muted">{{ s.intro }}</p>
+  </div>
+  <div class="tiles">
+    {%- for t in s.tiles %}<div class="{{ t.style }}"><p class="h">{{ t.value }}</p><p>{{ t.text }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<nav class="wrap" aria-label="On this page" style="padding-bottom:72px">
+  <div class="chips">
+    {%- for sec in s.sections %}<a class="chip" href="#{{ sec.id }}">{{ sec.title }}</a>{% endfor %}
+    <a class="chip" href="#means">What this means</a>
+  </div>
+</nav>
+
+{%- for sec in s.sections %}
+{%- assign odd = forloop.index | modulo: 2 %}
+<section id="{{ sec.id }}" class="{% if odd == 0 %}band-sand{% endif %}" style="{% if odd == 0 %}padding:96px 0{% else %}padding:{% if forloop.first %}0{% else %}96px{% endif %} 0 96px{% endif %}" aria-labelledby="{{ sec.id }}-title">
+  <div class="wrap survey-section">
+    <h2 class="h" id="{{ sec.id }}-title" style="font-size:44px">{{ sec.title }}</h2>
+    <div class="charts">
+      {%- for c in sec.charts %}
+      <figure class="chart">
+        <figcaption>{{ c.title }}</figcaption>
+        {%- if c.type == 'ranked' %}
+        <ol>{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ol>
+        {%- else %}
+        <div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px">
+          {%- for it in c.items %}
+          <div class="bar"><div class="lbl"><span>{{ it.label }}</span><strong>{{ it.value }}%</strong></div><div class="track"><div class="fill" style="width:{{ it.value }}%"></div></div></div>
+          {%- endfor %}
+        </div>
+        <table class="sr"><caption>{{ c.title }} ({{ s.respondents }} respondents)</caption><thead><tr><th scope="col">Answer</th><th scope="col">Share of respondents</th></tr></thead><tbody>{% for it in c.items %}<tr><td>{{ it.label }}</td><td>{{ it.value }}%</td></tr>{% endfor %}</tbody></table>
+        {%- endif %}
+        {%- if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+    <div class="shows">
+      <p class="label">What this shows</p>
+      <p class="txt">{{ sec.summary }}</p>
+    </div>
+  </div>
+</section>
+{%- endfor %}
+
+<section id="means" class="wrap section" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:48px 80px">
+  <h2 class="h" style="font-size:clamp(36px,4vw,52px)">What this means for Pillsette</h2>
+  <div class="stack" style="font-size:19px">
+    {%- for t in s.takeaways %}<p style="margin:0">{{ t }}</p>{% endfor %}
+    <a class="more" href="{{ '/#paths' | relative_url }}">Find your path →</a>
+  </div>
+</section>
+
+<section class="wrap section-b faq" aria-labelledby="faq-title" style="max-width:900px;margin-left:auto;margin-right:auto">
+  <h2 class="h" id="faq-title" style="font-size:40px;margin-bottom:16px">Quick answers</h2>
+  {%- for f in s.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+</section>
+
+{% include join.html source="survey" %}
+{% include faq-schema.html items=s.faq %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Pillsette medication management survey 2026",
+  "description": {{ s.intro | strip | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "creator": {"@id": "{{ site.url }}/#organization"},
+  "temporalCoverage": "2026-02/2026-05",
+  "spatialCoverage": "Ontario, Canada",
+  "variableMeasured": [{% for sec in s.sections %}{% for c in sec.charts %}{{ c.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "isAccessibleForFree": true
+}
+</script>

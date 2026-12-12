@@ -1,0 +1,90 @@
+# ------------------------------------------------------------
+# Pillsette website · Jekyll for GitHub Pages
+# Edit the values in this file, then commit. GitHub Pages rebuilds the site.
+# ------------------------------------------------------------
+
+title: Pillsette
+tagline: Medication management for complex medication regimens
+description: >-
+  Pillsette is building medication management for people who take several
+  medications a day. Join the waitlist for updates, user tests and first access
+  to our alpha program.
+url: "https://pillsette.com"   # your live domain, no trailing slash
+baseurl: ""                    # leave empty when using a custom domain
+lang: en_CA
+timezone: America/Toronto
+
+logo: /assets/img/pillsette-logo.svg
+
+# Contact and social links. Leave a link empty ("") to hide it.
+email: hello@pillsette.com
+social:
+  name: Pillsette
+  links:
+    linkedin: ""     # e.g. https://www.linkedin.com/company/pillsette
+    instagram: ""    # e.g. https://www.instagram.com/pillsette
+    x: ""            # e.g. https://x.com/pillsette
+    tiktok: ""       # e.g. https://www.tiktok.com/@pillsette
+twitter:
+  username: ""       # X handle without @, used for share cards
+
+legal_name: Pillsette Technologies Inc.
+
+# ---------------- Tracking ----------------
+# Paste your IDs here. Nothing loads while an ID is empty.
+analytics:
+  ga4_id: ""             # e.g. G-XXXXXXXXXX
+  meta_pixel_id: ""      # e.g. 123456789012345
+  require_consent: true  # show a small banner; tags load only after "Accept"
+
+# ---------------- Waitlist (Loops) ----------------
+# Loops > Forms > Settings > Form Endpoint. Paste only the ID at the end of the URL.
+loops:
+  form_id: ""            # e.g. clxxxxxxxxxxxxxxxxxxxxxxx
+  user_group: "Website waitlist"
+  mailing_list_ids: ""   # optional, comma separated public list IDs
+
+# ---------------- Content ----------------
+permalink: /blog/:title/
+
+collections:
+  paths:
+    output: true
+    permalink: /paths/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      author: Pillsette team
+  - scope: { path: "", type: paths }
+    values:
+      layout: path
+      image: /assets/img/og-default.png
+  - scope: { path: "", type: pages }
+    values:
+      layout: default
+      image: /assets/img/og-default.png   # share image for link previews (1200x630)
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: /blog/feed.xml
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - CONTENT-GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - _drafts
+  - CNAME.example

@@ -1,0 +1,11 @@
+{%- assign has_tags = false -%}
+{%- if site.analytics.ga4_id != "" or site.analytics.meta_pixel_id != "" -%}{%- assign has_tags = true -%}{%- endif -%}
+{%- if has_tags and site.analytics.require_consent -%}
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use cookies to see which pages help people and to measure our ads. <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
+  <div class="btn-row">
+    <button type="button" class="btn" data-consent="yes">Accept</button>
+    <button type="button" class="btn2" data-consent="no">No thanks</button>
+  </div>
+</div>
+{%- endif -%}

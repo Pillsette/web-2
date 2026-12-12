@@ -1,0 +1,42 @@
+---
+layout: default
+title: About Pillsette and the waitlist
+description: >-
+  Pillsette started from doctoral research at the University of Toronto on memory
+  and product design with older adults. Join the waitlist for updates, user tests
+  and first access to our alpha program.
+permalink: /about/
+---
+<section id="join" class="wrap split" style="padding-top:96px;padding-bottom:112px">
+  <div class="stack" style="gap:22px">
+    <p class="label">Join the waitlist</p>
+    <h1 class="h">Help us build Pillsette</h1>
+    <p class="lead muted">We're building with the people who'll use it. Join to hear first and to test early.</p>
+  </div>
+  {% include waitlist-form.html variant="card" %}
+</section>
+
+<section class="band-sand" aria-label="What you get">
+  <div class="wrap benefits">
+    <div class="stack" style="gap:10px"><p class="h">01</p><h2>Updates</h2><p class="muted">Short emails when we have news, events or stories.</p></div>
+    <div class="stack" style="gap:10px"><p class="h">02</p><h2>User tests</h2><p class="muted">Invitations to try early ideas and tell us what works.</p></div>
+    <div class="stack" style="gap:10px"><p class="h">03</p><h2>Alpha program</h2><p class="muted">First access to Pillsette at home.</p></div>
+  </div>
+</section>
+
+<section id="about" class="wrap section stack" style="gap:56px" aria-labelledby="about-title">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 80px;align-items:start">
+    <div class="stack" style="gap:16px"><p class="label">About us</p><h2 class="h" id="about-title" style="font-size:clamp(36px,4vw,52px)">Why we started Pillsette</h2></div>
+    <p style="margin:0;font-size:20px;line-height:1.6">Pillsette was inspired by Chuma Asuzu's doctoral research at the University of Toronto, where he studied the relationship between memory recall and product design evaluation, focusing on older adults. Through this work, he learnt about the memory challenges that patients face in taking medication, and partnered with Opeoluwa Iyi-Kuyoro and Emmanuel Ahanmisi to solve this problem.</p>
+  </div>
+  <div class="team">
+    {%- for p in site.data.team %}
+    <div class="stack" style="gap:10px">
+      <div class="pic">{% if p.photo != "" and p.photo %}<img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="h" aria-hidden="true">{{ p.initials }}</span>{% endif %}</div>
+      <div><p style="font-weight:700;font-size:19px">{% if p.linkedin != "" and p.linkedin %}<a href="{{ p.linkedin }}" rel="noopener" style="color:inherit">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</p><p class="muted small" style="margin-top:2px">{{ p.role }}</p></div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{% include supporters.html contact=true %}

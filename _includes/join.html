@@ -1,0 +1,11 @@
+{%- comment -%}
+  Red waitlist band. include.heading (optional), include.source (optional, sent to Loops).
+{%- endcomment -%}
+{%- assign heading = include.heading | default: page.join_heading | default: "Help us build it." -%}
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <h2 class="h" id="join-title">{{ heading }}</h2>
+    <p class="sub">Updates, user tests and first access to our alpha.</p>
+    {% include waitlist-form.html variant="band" source=include.source %}
+  </div>
+</section>

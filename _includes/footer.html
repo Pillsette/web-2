@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:320px">
+        <img src="{{ site.logo | relative_url }}" alt="Pillsette" width="91" height="36" style="height:36px;width:auto">
+        <p class="muted" style="margin:12px 0 0">{{ site.tagline }}.</p>
+      </div>
+      <nav aria-label="Footer">
+        <div><strong>Explore</strong>
+          <a href="{{ '/events/' | relative_url }}">Events</a>
+          <a href="{{ '/blog/' | relative_url }}">Blog</a>
+          <a href="{{ '/survey/' | relative_url }}">Survey</a>
+        </div>
+        <div><strong>Company</strong>
+          <a href="{{ '/about/' | relative_url }}">About</a>
+          <a href="mailto:{{ site.email }}">Contact</a>
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        </div>
+        {%- assign has_social = false -%}
+        {%- for l in site.social.links -%}{%- if l[1] != "" -%}{%- assign has_social = true -%}{%- endif -%}{%- endfor -%}
+        {%- if has_social %}
+        <div><strong>Follow</strong>
+          {%- if site.social.links.linkedin != "" %}<a href="{{ site.social.links.linkedin }}" rel="me">LinkedIn</a>{% endif -%}
+          {%- if site.social.links.instagram != "" %}<a href="{{ site.social.links.instagram }}" rel="me">Instagram</a>{% endif -%}
+          {%- if site.social.links.x != "" %}<a href="{{ site.social.links.x }}" rel="me">X</a>{% endif -%}
+          {%- if site.social.links.tiktok != "" %}<a href="{{ site.social.links.tiktok }}" rel="me">TikTok</a>{% endif %}
+        </div>
+        {%- endif %}
+      </nav>
+    </div>
+    <p class="legal">© {{ site.time | date: '%Y' }} {{ site.legal_name }} · Not medical advice.</p>
+  </div>
+</footer>

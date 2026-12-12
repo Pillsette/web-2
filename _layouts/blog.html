@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- comment -%} Blog index and category pages. page.category_slug filters; empty = all. {%- endcomment -%}
+{%- if page.category_slug -%}
+  {%- assign posts = site.posts | where: "category", page.category_slug -%}
+{%- else -%}
+  {%- assign posts = site.posts -%}
+{%- endif -%}
+<section class="page-hero">
+  <div class="wrap stack">
+    <h1 class="h">{{ page.heading | default: page.title }}</h1>
+    <p class="lead muted">{{ page.intro }}</p>
+    <nav class="chips" aria-label="Story categories" style="margin-top:8px">
+      <a class="chip" href="{{ '/blog/' | relative_url }}"{% unless page.category_slug %} aria-current="page"{% endunless %}>All</a>
+      {%- for c in site.data.categories %}<a class="chip" href="{{ '/blog/' | append: c.slug | append: '/' | relative_url }}"{% if page.category_slug == c.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+
+{%- assign featured = posts | where: "featured", true | first | default: posts.first -%}
+{%- if featured %}
+{%- assign fcat = site.data.categories | where: "slug", featured.category | first %}
+<section class="wrap" style="padding-bottom:96px">
+  <a class="card split" href="{{ featured.url | relative_url }}" style="gap:48px">
+    {%- if featured.image %}<img class="photo" style="border-radius:var(--radius-lg)" src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt }}" width="1200" height="900">{% else %}<div class="photo slot" style="border-radius:var(--radius-lg)" aria-hidden="true"></div>{% endif %}
+    <div class="stack" style="gap:16px">
+      <p class="label">Featured · {{ fcat.name | default: featured.category }}</p>
+      <h2 class="h" style="font-size:clamp(32px,3.6vw,44px)">{{ featured.title }}</h2>
+      {%- if featured.excerpt %}<p class="muted">{{ featured.description | default: featured.excerpt | strip_html | truncatewords: 30 }}</p>{% endif %}
+      <div class="byline"><span class="avatar" aria-hidden="true">{{ featured.author | slice: 0 }}</span><p>{{ featured.author }} · {{ featured.date | date: '%b %-d, %Y' }} · {% include read-time.html content=featured.content %}</p></div>
+    </div>
+  </a>
+</section>
+{%- endif %}
+
+<section class="wrap" style="padding-bottom:96px">
+  {%- assign rest = posts | where_exp: "p", "p.url != featured.url" -%}
+  {%- if rest.size > 0 %}
+  <div class="grid-auto">
+    {%- for p in rest %}{% include post-card.html post=p %}{% endfor %}
+  </div>
+  {%- elsif featured == nil %}
+  <p class="muted">No stories here yet. Join the waitlist and we'll send new ones to you.</p>
+  {%- endif %}
+</section>
+
+{% include join.html heading="New stories, straight to you." source="blog" %}

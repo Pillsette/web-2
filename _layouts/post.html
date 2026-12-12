@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "slug", page.category | first -%}
+<article class="post">
+  <div class="narrow">
+    {%- comment -%} Path bars: one per path that lists this post. JS shows the one the reader came from. {%- endcomment -%}
+    {%- for p in site.data.paths -%}
+      {%- if p.steps contains page.slug -%}
+        {%- assign total = p.steps | size -%}
+        {%- for s in p.steps -%}{%- if s == page.slug -%}{%- assign idx = forloop.index -%}{%- endif -%}{%- endfor -%}
+        {%- assign next_slug = p.steps[idx] -%}
+        {%- assign next_post = nil -%}
+        {%- if next_slug -%}{%- assign next_post = site.posts | where: "slug", next_slug | first -%}{%- endif %}
+    <div class="path-bar js-path-bar" data-path="{{ p.id }}"{% if page.path and page.path != p.id %} hidden{% endif %}>
+      <span><a href="{{ '/paths/' | append: p.id | append: '/' | relative_url }}"><strong>{{ p.label }} path</strong></a> · Step {{ idx }} of {{ total }}</span>
+      {%- if next_post %}<a class="more" href="{{ next_post.url | relative_url }}?path={{ p.id }}">Next: {{ next_post.title }} →</a>{% else %}<a class="more" href="{{ '/paths/' | append: p.id | append: '/' | relative_url }}">Back to the path →</a>{% endif %}
+    </div>
+      {%- endif -%}
+    {%- endfor %}
+
+    <p class="label">{{ cat.name | default: page.category }}</p>
+    <h1 class="h">{{ page.title }}</h1>
+    <div class="byline">
+      {%- if page.author_image %}<img class="avatar" src="{{ page.author_image | relative_url }}" alt="" width="52" height="52" style="width:52px;height:52px">{% else %}<span class="avatar" style="width:52px;height:52px" aria-hidden="true">{{ page.author | slice: 0 }}</span>{% endif %}
+      <div><p style="font-weight:700">{{ page.author }}</p><p class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time> · {% include read-time.html content=content %} read</p></div>
+    </div>
+
+    {%- if page.summary %}
+    <div class="summary-box">
+      <p class="label">In short</p>
+      <ul>{% for s in page.summary %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
+
+    {%- if page.image %}
+    <img class="photo photo-169" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}" width="1200" height="675">
+    {%- endif %}
+
+    <div class="prose">
+{{ content }}
+    </div>
+
+    {%- if page.faq %}
+    <div class="faq">
+      <h2 class="h" style="font-size:32px;margin-bottom:8px">Quick answers</h2>
+      {%- for f in page.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+    </div>
+    {%- endif %}
+
+    <p class="small muted" style="margin:0">{% if page.sources %}Sources: {% for s in page.sources %}<a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}. {% endif %}This article is general information, not medical advice.</p>
+
+    <div class="post-foot">
+      {%- if page.author_image %}<img class="avatar avatar-lg" src="{{ page.author_image | relative_url }}" alt="" width="72" height="72">{% else %}<span class="avatar avatar-lg" aria-hidden="true">{{ page.author | slice: 0 }}</span>{% endif %}
+      <div><p style="font-weight:700">{{ page.author }}</p>{% if page.author_bio %}<p class="muted" style="font-size:15px;margin-top:2px">{{ page.author_bio }}</p>{% endif %}</div>
+    </div>
+  </div>
+</article>
+
+{%- assign related = site.posts | where_exp: "p", "p.url != page.url" -%}
+{%- if related.size > 0 %}
+<section class="band-sand" style="padding:96px 0" aria-labelledby="keep-title">
+  <div class="wrap">
+    <h2 class="h" id="keep-title" style="font-size:40px;margin-bottom:36px">Keep reading</h2>
+    <div class="grid-auto">
+      {%- for p in related limit:3 %}{% include post-card.html post=p %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include join.html source=page.path %}
+{% include faq-schema.html items=page.faq %}

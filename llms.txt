@@ -1,0 +1,21 @@
+---
+layout: null
+sitemap: false
+---
+# Pillsette
+
+> {{ site.description | strip }}
+
+Pillsette is a Toronto startup building medication management for people with complex medication regimens: busy working adults with several chronic conditions, older adults and caregivers. Founded by {% for p in site.data.team %}{{ p.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}. Contact: {{ site.email }}.
+
+## Key pages
+
+- [Survey results]({{ '/survey/' | absolute_url }}): {{ site.data.survey.respondents }} people surveyed, {{ site.data.survey.period }}. 11% always remember their medication; half take 3 to 6 medications a day and 29% take 7 or more; 3 in 5 take as-needed medication; two-thirds were asked to change a medication.
+- [Stories]({{ '/blog/' | absolute_url }}): interview lessons, event recaps and product development stories.
+- [Events]({{ '/events/' | absolute_url }}): signature events, webinars and events we attend.
+- [About and waitlist]({{ '/about/' | absolute_url }})
+{% for p in site.data.paths %}- [{{ p.title }}]({{ '/paths/' | append: p.id | append: '/' | absolute_url }}): {{ p.intro }}
+{% endfor %}
+## Stories
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}){% if post.description %}: {{ post.description }}{% endif %}{% endfor %}

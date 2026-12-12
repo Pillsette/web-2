@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{%- assign path = site.data.paths | where: "id", page.path_id | first -%}
+{%- assign step_count = 0 -%}{%- assign total_min = 0 -%}
+{%- for slug in path.steps -%}{%- assign sp = site.posts | where: "slug", slug | first -%}{%- if sp -%}{%- assign step_count = step_count | plus: 1 -%}{%- capture m -%}{% include read-time.html content=sp.content %}{%- endcapture -%}{%- assign total_min = total_min | plus: m -%}{%- endif -%}{%- endfor -%}
+<section class="wrap split" style="padding-top:72px;padding-bottom:var(--section)">
+  <div class="stack" style="gap:22px">
+    <p class="small" style="margin:0"><a href="{{ '/' | relative_url }}">Home</a> / {{ path.title }}</p>
+    <p class="label">Path {{ path.number }} · {{ path.label }}</p>
+    <h1 class="h">{{ path.title }}</h1>
+    <p class="lead muted">{{ path.intro }} {% if step_count > 1 %}{{ step_count }} short reads, about {{ total_min }} minutes.{% endif %}</p>
+    <a class="btn btn-lg self-start" href="#start">Start reading</a>
+  </div>
+  {%- if path.image %}
+  <img class="photo" style="aspect-ratio:5/4;border-radius:var(--radius-lg)" src="{{ path.image }}" alt="{{ path.image_alt }}" width="1000" height="800">
+  {%- endif %}
+</section>
+
+<section id="start" class="wrap section-b" aria-labelledby="start-title">
+  <div class="head" style="margin-bottom:32px"><h2 class="h h2" id="start-title">Start here</h2></div>
+  <ol class="rows" data-path="{{ path.id }}">
+    {%- for slug in path.steps %}
+    {%- assign post = site.posts | where: "slug", slug | first -%}
+    {%- capture n -%}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{%- endcapture -%}
+    <li>
+      {%- if post %}
+      {%- assign cat = site.data.categories | where: "slug", post.category | first %}
+      <a class="row" href="{{ post.url | relative_url }}?path={{ path.id }}" data-slug="{{ post.slug }}">
+        <p class="h num">{{ n }}</p>
+        <div class="body"><p class="label">{{ cat.name | default: post.category }}</p><h3>{{ post.title }}</h3></div>
+        <span class="tick" aria-hidden="true">✓</span><span class="sr js-done-text"></span>
+        <p class="meta">{% include read-time.html content=post.content %} →</p>
+      </a>
+      {%- else %}
+      <div class="row soon"><p class="h num">{{ n }}</p><div class="body"><p class="label">Coming soon</p><h3 class="muted">More on this path is on the way</h3></div></div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+{%- if path.stat %}
+<section class="band-orange stat" aria-label="Survey finding">
+  <div class="wrap">
+    <p class="h big" aria-hidden="true">{{ path.stat.value }}</p>
+    <div class="stat-text"><p><span class="sr">{{ path.stat.value }} </span>{{ path.stat.text }}</p><a href="{{ '/survey/' | relative_url }}">See the survey results →</a></div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="wrap section" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:64px">
+  {%- if path.faq %}
+  <div class="faq" style="display:flex;flex-direction:column">
+    <h2 class="h" style="font-size:40px;margin-bottom:16px">Quick answers</h2>
+    {%- for f in path.faq %}
+    <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- assign today = site.time | date: '%Y-%m-%d' -%}
+  {%- assign evs = site.data.events | sort: "date" -%}
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="h" style="font-size:40px;margin-bottom:8px">{{ path.events_heading | default: 'Events' }}</h2>
+    {%- assign shown = 0 -%}
+    {%- for e in evs -%}
+      {%- assign d = e.date | date: '%Y-%m-%d' -%}
+      {%- if d >= today and shown < 3 -%}
+        {%- if path.events contains e.category or path.events contains e.id -%}
+        {%- assign shown = shown | plus: 1 %}
+    <a class="tile" href="{{ e.url | default: '/events/' }}" data-date="{{ d }}"><p class="label">{% if e.date_tbc %}Date to be confirmed{% else %}{{ e.date | date: '%b %-d, %Y' }}{% endif %} · {{ e.city | default: 'Online' }}</p><p class="t">{{ e.title }}</p></a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+    {%- if shown == 0 %}<p class="muted" style="margin:0">No events planned yet. Join the waitlist and we'll invite you to the next one.</p>{% endif %}
+    <a class="more" href="{{ '/events/' | relative_url }}" style="margin-top:8px">All events →</a>
+  </div>
+</section>
+
+{%- assign others = site.data.paths | where_exp: "p", "p.id != path.id" -%}
+{%- assign total = site.data.paths | size -%}
+<section class="wrap section-b other-paths stack" aria-labelledby="other-title">
+  <p class="label" id="other-title">Other paths</p>
+  {%- if total <= 5 %}
+  <div class="btn-row" style="gap:12px">
+    {%- for o in others %}<a class="btn2" href="{{ '/paths/' | append: o.id | append: '/' | relative_url }}">{{ o.title }}</a>{% endfor %}
+  </div>
+  {%- else %}
+  <form class="js-path-jump" action="{{ '/' | relative_url }}">
+    <label>Choose another path
+      <select name="path">
+        {%- for o in others %}<option value="{{ '/paths/' | append: o.id | append: '/' | relative_url }}">{{ o.title }}</option>{% endfor %}
+      </select>
+    </label>
+    <noscript><p class="small">Turn on JavaScript, or go back to the <a href="{{ '/' | relative_url }}">home page</a> to choose a path.</p></noscript>
+  </form>
+  {%- endif %}
+</section>
+
+{% include join.html heading=path.join_heading source=path.id %}
+{% include faq-schema.html items=path.faq %}

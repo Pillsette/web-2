@@ -1,0 +1,36 @@
+{%- comment -%}
+  GA4 and Meta Pixel. Set the IDs in _config.yml. Nothing loads while an ID is empty.
+  With analytics.require_consent: true, tags load only after the visitor clicks Accept.
+{%- endcomment -%}
+{%- if site.analytics.ga4_id != "" or site.analytics.meta_pixel_id != "" -%}
+<script>
+window.PS_TRACKING = {
+  ga4: {{ site.analytics.ga4_id | jsonify }},
+  pixel: {{ site.analytics.meta_pixel_id | jsonify }},
+  consent: {{ site.analytics.require_consent | jsonify }}
+};
+window.psLoadTracking = function () {
+  if (window.psTrackingLoaded) return; window.psTrackingLoaded = true;
+  var t = window.PS_TRACKING;
+  if (t.ga4) {
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + t.ga4; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', t.ga4);
+  }
+  if (t.pixel) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', t.pixel); fbq('track', 'PageView');
+  }
+};
+(function () {
+  var choice = null; try { choice = localStorage.getItem('ps_consent'); } catch (e) {}
+  if (!window.PS_TRACKING.consent || choice === 'yes') window.psLoadTracking();
+})();
+</script>
+{%- endif -%}

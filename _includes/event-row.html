@@ -1,0 +1,12 @@
+{%- assign e = include.event -%}
+{%- assign ec = site.data.event_categories | where: "slug", e.category | first -%}
+<li data-cat="{{ e.category }}" data-date="{{ e.date | date: '%Y-%m-%d' }}">
+  <a class="row" href="{{ e.url | default: '#' }}"{% if e.url contains 'http' %} rel="noopener"{% endif %}>
+    <p class="h date">{% if e.date_tbc %}TBC{% else %}{{ e.date | date: '%b %-d' }}{% endif %}</p>
+    <div class="body">
+      <p class="label">{{ e.label | default: ec.label }}{% if e.city %} · {{ e.city }}{% endif %}</p>
+      <h3>{{ e.title }}</h3>
+    </div>
+    <span class="more">{{ e.cta | default: 'Details' }} →</span>
+  </a>
+</li>

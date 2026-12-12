@@ -1,0 +1,31 @@
+{%- comment -%} Organization + WebSite schema on every page (helps search and AI answer engines). {%- endcomment -%}
+{%- assign same_as = "" | split: "" -%}
+{%- for l in site.social.links -%}{%- if l[1] != "" -%}{%- assign same_as = same_as | push: l[1] -%}{%- endif -%}{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
+      "name": "Pillsette",
+      "legalName": {{ site.legal_name | jsonify }},
+      "url": "{{ site.url }}/",
+      "logo": "{{ site.logo | absolute_url }}",
+      "email": {{ site.email | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "foundingLocation": "Toronto, Ontario, Canada",
+      "founder": [{% for p in site.data.team %}{"@type": "Person", "name": {{ p.name | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "sameAs": {{ same_as | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": "Pillsette",
+      "publisher": {"@id": "{{ site.url }}/#organization"},
+      "inLanguage": "en-CA"
+    }
+  ]
+}
+</script>
