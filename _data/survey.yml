@@ -167,9 +167,12 @@ faq:
   - q: How many medications do people with complex regimens take?
     a: Half of the people we surveyed take 3 to 6 medications a day, and 29% take 7 or more.
   - q: Why do people miss doses?
-    a: The most common reasons were:
-        - Work: leaving home early, busy schedules, childcare, tiredness after long days.
-        - Changes to routine: relocation of pill organizers, late rising from bed, changing work shifts.
-        - Frequency: multiple dosages a day requiring complex schedules, managing drugs for multiple conditions.
-        - Food: drugs that require food tend to go untaken when the patient does not have food readily available.
-        - Focus: distractions, time blindness, thinking they already took it.work, changes to routine, how often doses are due, food requirements and focus.
+    a: |
+        The most common reasons were:
+        <ul>
+          <li><strong>Work:</strong> leaving home early, busy schedules, childcare, tiredness after long days.</li>
+          <li><strong>Changes to routine:</strong> relocation of pill organizers, late rising from bed, changing work shifts.</li>
+          <li><strong>Frequency:</strong> multiple dosages a day requiring complex schedules, managing drugs for multiple conditions.</li>
+          <li><strong>Food:</strong> drugs that require food tend to go untaken when the patient does not have food readily available.</li>
+          <li><strong>Focus:</strong> distractions, time blindness, thinking they already took it.</li>
+        </ul>
