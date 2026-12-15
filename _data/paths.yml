@@ -14,7 +14,7 @@
 - id: working-adults
   number: "01"
   label: Working adults
-  title: I manage several medications around work
+  title: I manage my medications around work
   card_text: Tips, interview lessons and tools for busy adults with multiple chronic conditions.
   intro: Short reads for busy adults balancing work with several chronic conditions.
   image: https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1200&q=70
@@ -66,7 +66,7 @@
 - id: aging-in-place
   number: "03"
   label: Aging in place
-  title: I want to stay independent for as long as I can
+  title: I want to stay independent as I get older
   card_text: Aging in place, how we're supporting people to manage medication at home.
   intro: Short reads on aging in place and managing medication at home.
   image: https://images.unsplash.com/photo-1587556930720-58ec521056a5?auto=format&fit=crop&w=1200&q=70
