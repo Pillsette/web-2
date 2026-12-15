@@ -35,7 +35,7 @@ legal_name: Pillsette Technologies Inc.
 analytics:
   ga4_id: G-3Q55H62E60             # e.g. G-XXXXXXXXXX
   meta_pixel_id: 1368091478622185      # e.g. 123456789012345
-  require_consent: true  # show a small banner; tags load only after "Accept"
+  require_consent: false  # show a small banner; tags load only after "Accept"
 
 # ---------------- Waitlist (Loops) ----------------
 # Loops > Forms > Settings > Form Endpoint. Paste only the ID at the end of the URL.
