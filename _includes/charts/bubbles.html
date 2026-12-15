@@ -1,0 +1,9 @@
+{%- assign c = include.chart -%}
+<div class="bubbles" aria-hidden="true">
+  {%- for it in c.items %}
+  <div class="bub-item" title="{{ it.label }}{% if it.value_label %}: {{ it.value_label }}{% endif %}">
+    <span class="bub c-{{ it.color }}" style="width:{{ it.size }}px;height:{{ it.size }}px">{% if it.size > 60 %}<span>{{ it.label }}{% if it.value_label %}<strong>{{ it.value_label }}</strong>{% endif %}</span>{% endif %}</span>
+    {%- if it.size <= 60 %}<span class="bub-out">{{ it.label }}{% if it.value_label %} · {{ it.value_label }}{% endif %}</span>{% endif %}
+  </div>
+  {%- endfor %}
+</div>

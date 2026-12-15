@@ -1,0 +1,11 @@
+{%- assign c = include.chart -%}
+{%- assign first = c.items | first -%}
+{%- assign rest_total = 100 | minus: first.share -%}
+<div class="treemap" aria-hidden="true">
+  <div class="tm c-{{ first.color }}" style="flex:{{ first.share }} 1 0" title="{{ first.label }}{% if first.value_label %}: {{ first.value_label }}{% endif %}"><span>{{ first.label }}</span>{% if first.value_label %}<strong>{{ first.value_label }}</strong>{% endif %}</div>
+  <div class="tm-row" style="flex:{{ rest_total }} 1 0">
+    {%- for it in c.items offset:1 %}
+    <div class="tm c-{{ it.color }}" style="flex:{{ it.share }} 1 0" title="{{ it.label }}"><span>{{ it.label }}</span>{% if it.value_label %}<strong>{{ it.value_label }}</strong>{% endif %}</div>
+    {%- endfor %}
+  </div>
+</div>

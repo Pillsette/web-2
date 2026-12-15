@@ -1,0 +1,6 @@
+{%- comment -%} Hidden data table: the accessible and quotable version of every chart. {%- endcomment -%}
+{%- assign c = include.chart -%}
+<table class="sr"><caption>{{ c.title }} ({{ site.data.survey.respondents }} respondents)</caption>
+<thead><tr><th scope="col">Answer</th><th scope="col">{% if c.type == 'hbar' or c.type == 'vbar' %}Respondents{% elsif c.type == 'cards' %}Drawbacks{% else %}Share{% endif %}</th></tr></thead>
+<tbody>{% for it in c.items %}<tr><td>{{ it.label | default: it.title }}</td><td>{% if c.type == 'hbar' or c.type == 'vbar' %}{{ it.value }}{% elsif c.type == 'donut' or c.type == 'bars' %}{{ it.value }}%{% if it.count %} ({{ it.count }}){% endif %}{% elsif c.type == 'cards' %}{{ it.points | join: '; ' }}{% else %}{{ it.value_label }}{% endif %}</td></tr>{% endfor %}</tbody>
+</table>

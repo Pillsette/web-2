@@ -1,0 +1,7 @@
+{%- comment -%} Simple percentage bars (first design). items: label, value (percent), optional count. {%- endcomment -%}
+{%- assign c = include.chart -%}
+<div class="pbars" aria-hidden="true">
+  {%- for it in c.items %}
+  <div class="bar" title="{{ it.label }}: {{ it.value }}%{% if it.count %} ({{ it.count }} people){% endif %}"><div class="lbl"><span>{{ it.label }}</span><strong>{{ it.value }}%{% if it.count %} <span class="cnt">({{ it.count }})</span>{% endif %}</strong></div><div class="track"><div class="fill" style="width:{{ it.value }}%"></div></div></div>
+  {%- endfor %}
+</div>

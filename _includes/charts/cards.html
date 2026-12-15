@@ -1,0 +1,6 @@
+{%- assign c = include.chart -%}
+<ul class="drawbacks" aria-hidden="true">
+  {%- for it in c.items %}
+  <li><p class="dt">{{ it.title }}</p>{% for pt in it.points %}<span class="pill">{{ pt }}</span>{% endfor %}</li>
+  {%- endfor %}
+</ul>

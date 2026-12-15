@@ -1,0 +1,15 @@
+{%- comment -%} Vertical bars. items: label, value (a count). {%- endcomment -%}
+{%- assign c = include.chart -%}
+{%- assign max = 0 -%}{%- for it in c.items -%}{%- if it.value > max -%}{%- assign max = it.value -%}{%- endif -%}{%- endfor -%}
+<div class="vbar-wrap" aria-hidden="true">
+  {%- if c.unit %}<p class="vaxis">Number of {{ c.unit }}</p>{% endif %}
+  <div class="vbar">
+    {%- for it in c.items %}
+    {%- assign h = it.value | times: 100.0 | divided_by: max -%}
+    <div class="vcol" title="{{ it.label }}: {{ it.value }} {{ c.unit }}">
+      <div class="vplot"><span class="vv">{{ it.value }}</span><span class="vfill c-{{ it.color | default: 'orange' }}" style="height:{{ h | round: 1 }}%"></span></div>
+      <span class="vl">{{ it.label }}</span>
+    </div>
+    {%- endfor %}
+  </div>
+</div>

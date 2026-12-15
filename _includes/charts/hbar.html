@@ -1,0 +1,17 @@
+{%- assign c = include.chart -%}
+{%- assign max = 0 -%}{%- for it in c.items -%}{%- if it.value > max -%}{%- assign max = it.value -%}{%- endif -%}{%- endfor -%}
+{%- if c.groups %}
+<ul class="legend" aria-hidden="true">{% for g in c.groups %}<li><span class="sw c-{{ g.color }}"></span>{{ g.label }}</li>{% endfor %}</ul>
+{%- endif %}
+<div class="hbar" aria-hidden="true">
+  {%- for it in c.items %}
+  {%- assign color = 'orange' -%}
+  {%- if it.group -%}{%- assign g = c.groups | where: "id", it.group | first -%}{%- assign color = g.color -%}{%- endif -%}
+  {%- assign w = it.value | times: 100.0 | divided_by: max -%}
+  <div class="hrow" title="{{ it.label }}: {{ it.value }} {{ c.unit }}">
+    <span class="hl">{{ it.label }}</span>
+    <span class="htrack"><span class="hfill c-{{ color }}" style="width:{{ w | round: 1 }}%"></span><span class="hv" style="left:{{ w | round: 1 }}%">{{ it.value }}</span></span>
+  </div>
+  {%- endfor %}
+</div>
+{%- if c.unit %}<p class="axis" aria-hidden="true">Number of {{ c.unit }}</p>{% endif %}

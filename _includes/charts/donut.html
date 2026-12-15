@@ -1,0 +1,22 @@
+{%- comment -%} SVG donut, starts at 12 o'clock, 2px gaps between slices. r=70, circumference 439.82 {%- endcomment -%}
+{%- assign c = include.chart -%}
+{%- assign circ = 439.82 -%}{%- assign acc = 0.0 -%}
+<div class="donut-wrap">
+  <svg class="donut" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="70" fill="none" stroke="var(--slot)" stroke-width="30"/>
+    {%- for it in c.items %}
+    {%- assign len = it.value | times: circ | divided_by: 100.0 | minus: 2 -%}
+    {%- assign rest = circ | minus: len -%}
+    {%- assign off = acc | times: -1 -%}
+    <circle class="seg s-{{ it.color }}" cx="100" cy="100" r="70" fill="none" stroke-width="30" stroke-dasharray="{{ len | round: 2 }} {{ rest | round: 2 }}" stroke-dashoffset="{{ off | round: 2 }}" transform="rotate(-90 100 100)"><title>{{ it.label }}: {{ it.value }}%</title></circle>
+    {%- assign acc = acc | plus: len | plus: 2 -%}
+    {%- endfor %}
+    {%- if c.center_value %}<text x="100" y="{% if c.center_label %}100{% else %}110{% endif %}" text-anchor="middle" class="dv">{{ c.center_value }}</text>{% endif %}
+    {%- if c.center_label %}<text x="100" y="122" text-anchor="middle" class="dc">{{ c.center_label }}</text>{% endif %}
+  </svg>
+  <div class="donut-side">
+    <ul class="dlegend" aria-hidden="true">
+      {%- for it in c.items %}<li><span class="sw c-{{ it.color }}"></span><span class="dl">{{ it.label }}</span><strong>{{ it.value }}%</strong></li>{% endfor %}
+    </ul>
+  </div>
+</div>
