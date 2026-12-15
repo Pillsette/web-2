@@ -17,7 +17,7 @@ period: February to May 2026
 date_published: 2026-06-01
 intro: >-
   We asked 236 people how they manage their medications, from February to May 2026,
-  through social media, Toronto and Hamilton bulletin boards and community groups.
+  through social media, bulletin boards in the GTHA, and community groups.
 tiles:
   - value: "236"
     text: people surveyed
@@ -75,7 +75,7 @@ sections:
       - title: How medication is taken
         type: bars
         items:
-          - { label: Oral (through the mouth) only, value: 69.8 }
+          - { label: Oral (taken by mouth) only, value: 69.8 }
           - { label: "Oral plus injections, creams or gels", value: 30.2 }
     summary: >-
       Half of respondents take 3 to 6 medications a day, and almost a third (29%)
