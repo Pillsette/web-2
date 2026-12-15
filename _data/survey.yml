@@ -1,10 +1,14 @@
 # ------------------------------------------------------------
 # Survey results page. Each section shows all its charts first, then one summary.
-# Chart types:
-#   bars:   items with label + value (percent). Rendered as accessible bar charts
-#           with a plain data table for screen readers and AI answer engines.
-#   ranked: an ordered list with no numbers.
-# Values are percentages of respondents and are rounded.
+# Chart types (each also gets a hidden data table for screen readers and AI answer engines):
+#   hbar:    horizontal bars, items label + value (a count). Optional groups for colour + legend.
+#   donut:   items label + value (percent). center_value/center_label go in the hole.
+#   treemap: blocks sized by share. value_label is printed when given.
+#   bubbles: circles; set size so the area matches the share (see the comment there).
+#   cards:   titles with short points (no numbers).
+#   bars:    simple percentage bars, items label + value (percent), optional count.
+#   vbar:    vertical bars, items label + value (a count).
+# Colours: red, dark, light (checked for colour-blind separation). wide: true spans the full row.
 # ------------------------------------------------------------
 title: Understanding medication management
 label: Survey results · 2026
@@ -26,25 +30,38 @@ sections:
   - id: demographics
     title: Participant demographics
     charts:
-      # TODO: add the age chart values from the original survey page, e.g.
-      # - title: Age of survey participants
-      #   type: bars
-      #   items:
-      #     - { label: "18 to 29", value: 0 }
-      - title: Patients and caregivers
-        type: bars
+      - title: Age of survey participants
+        type: hbar
+        wide: true
+        unit: respondents
+        groups:
+          - { id: young, label: Young adults, color: light }
+          - { id: middle, label: Middle age, color: red }
+          - { id: older, label: Older adults, color: dark }
         items:
-          - { label: Take medication themselves, value: 92 }
-          - { label: Caregivers, value: 8 }
+          - { label: "Under 20", value: 6, group: young }
+          - { label: "20 to 29", value: 57, group: young }
+          - { label: "30 to 39", value: 48, group: middle }
+          - { label: "40 to 49", value: 36, group: middle }
+          - { label: "50 to 59", value: 39, group: middle }
+          - { label: "60 to 69", value: 33, group: older }
+          - { label: "70 to 79", value: 13, group: older }
+          - { label: "80 and over", value: 4, group: older }
       - title: Gender
         type: bars
         items:
-          - { label: Women, value: 72 }
-        # TODO: add the other gender categories from the original chart.
+          - { label: Women, value: 72, count: 171 }
+          - { label: Men, value: 17, count: 40 }
+          - { label: Non-binary or other, value: 11, count: 25 }
+      - title: Patients and caregivers
+        type: bars
+        items:
+          - { label: Take medication themselves, value: 93.8 }
+          - { label: Caregivers, value: 6.2 }
     summary: >-
-      There was a wide range of ages, with many working-age participants. Most
-      respondents were women (72%). Nearly all (92%) take medication themselves,
-      and 8% care for someone who does.
+      Respondents covered a wide range of ages, with many of working age: almost half
+      (105 people) were 20 to 39, and 50 were 60 or older. Most respondents were women
+      (72%). Nearly all (93.8%) take medication themselves, and 6.2% care for someone who does.
 
   - id: intake
     title: Medication intake
@@ -52,16 +69,14 @@ sections:
       - title: Medications taken per day
         type: bars
         items:
-          - { label: Up to 2, value: 22 }
-          - { label: 3 to 6, value: 50 }
+          - { label: 2 or fewer, value: 21.6 }
+          - { label: 3 to 6, value: 49.4 }
           - { label: 7 or more, value: 29 }
-        note: Rounded, so totals may not add to 100.
       - title: How medication is taken
         type: bars
         items:
-          - { label: Oral only, value: 70 }
-          - { label: "Mix of oral, injections or creams", value: 30 }
-        note: No one used only injections or only creams and gels.
+          - { label: Oral (through the mouth) only, value: 69.8 }
+          - { label: "Oral plus injections, creams or gels", value: 30.2 }
     summary: >-
       Half of respondents take 3 to 6 medications a day, and almost a third (29%)
       take 7 or more. Most (70%) take only oral medication. The rest combine pills
@@ -70,55 +85,76 @@ sections:
   - id: adherence
     title: Medication adherence
     charts:
-      - title: Remembering to take medication
-        type: bars
+      - title: Do you forget to take your medication?
+        type: donut
+        center_value: "89%"
+        center_label: forget at times
         items:
-          - { label: Always remember, value: 11 }
-          - { label: Varies a lot day to day, value: 30 }
-        note: Most respondents forget often.
-      - title: Top reasons for missed doses
-        type: ranked
-        items:
-          - Work
-          - Changes to routine
-          - How often doses are due
-          - Food requirements
-          - Focus and distraction
+          - { label: "Yes", value: 58.7, color: red }
+          - { label: "It depends", value: 29.8, color: dark }
+          - { label: "No", value: 11.5, color: light }
       - title: Solutions tried
-        type: bars
+        type: hbar
+        unit: respondents
+        note: People could choose more than one.
         items:
-          - { label: "Compliance packaging (blister packs)", value: 12 }
-        note: Plus 8 people who have used electronic pill dispensers.
+          - { label: Pill organizers, value: 164 }
+          - { label: Mobile apps and alarms, value: 150 }
+          - { label: Physical reminders, value: 95 }
+          - { label: Compliance packaging, value: 29 }
+          - { label: Electronic pill dispensers, value: 8 }
+      - title: Top two drawbacks of each solution
+        type: cards
+        wide: true
+        items:
+          - { title: Pill organizers, points: [Bulky for travel, Need refilling] }
+          - { title: Mobile apps and alarms, points: [Snoozing is too easy, Phone has to be on] }
+          - { title: Physical reminders, points: [People get used to them, Stuck in one location] }
+          - { title: Compliance packaging, points: [Easy to open the wrong box, Wasteful] }
+          - { title: Electronic pill dispensers, points: [Expensive, Not good for as-needed doses] }
     summary: >-
-      Only 11% always remember to take their medication, and 30% say it varies a lot
-      from day to day. Work, changes to routine, how often doses are due, needing food
-      with some drugs, and focus were the most common reasons for missed doses. Most
-      people have tried a pill organizer, an app or physical reminders. About 12% have
-      used blister packs, and 8 people have used electronic dispensers.
+      Only 11% never forget to take their medication, and another 30% say it depends
+      on the day. Work, changes to routine, how often doses are due, needing food with
+      some drugs, and focus were the most common reasons for missed doses. Most people
+      have tried a pill organizer, an app or physical reminders, and each has
+      drawbacks: organizers are bulky and need refilling, and app reminders are too
+      easy to snooze. About 12% have used blister packs, and 8 people have used
+      electronic dispensers.
 
   - id: care
     title: Personal healthcare
     charts:
-      - title: As-needed (PRN) medication
-        type: bars
+      - title: Do you take as-needed (PRN) medication?
+        type: donut
+        center_value: "72%"
+        center_label: take or took it
         items:
-          - { label: Take PRN medication now, value: 60 }
-          - { label: Took PRN medication in the past, value: 13 }
-      - title: Asked to change a medication
-        type: bars
+          - { label: "Yes", value: 59.1, color: red }
+          - { label: "I have in the past", value: 12.8, color: dark }
+          - { label: "No", value: 28.1, color: light }
+      - title: Have you been asked to change a medication?
+        type: bubbles
+        # size is the circle diameter in px, set so the circle AREA matches the share:
+        # size = 200 x square root of (share / 100).
         items:
-          - { label: "Asked to start, stop or change", value: 67 }
-      - title: Doctor visits
-        type: bars
+          - { label: "Yes", value_label: "66.7%", share: 66.67, size: 163, color: red }
+          - { label: "No", value_label: "31%", share: 31, size: 111, color: dark }
+          - { label: "N/A", value_label: "2.3%", share: 2.33, size: 31, color: light }
+      - title: How often do you see your doctor?
+        type: vbar
+        wide: true
+        unit: respondents
         items:
-          - { label: Monthly, value: 22 }
-        note: Most see their doctor about every three months; 4 people weekly.
+          - { label: Weekly, value: 4 }
+          - { label: Monthly, value: 53 }
+          - { label: Quarterly, value: 132 }
+          - { label: Yearly, value: 37 }
+          - { label: Over a year, value: 8 }
     summary: >-
       3 in 5 respondents take as-needed (PRN) medication, and another 13% have in the
-      past. People told us these doses are harder to track than scheduled ones.
-      Two-thirds have been asked to start, stop or change a medication. Most see their
-      primary physician about every three months, 22% visit monthly, and 4 people see
-      a doctor weekly.
+      past. These doses are harder to track than scheduled ones. Two-thirds have been
+      asked to start, stop or change a medication. More than half (132 people) see their primary
+      physician about every three months, 53 visit monthly, and 4 see a doctor weekly.
 
 takeaways:
   - People who take medication in more than one way, such as pills plus injections, found it harder to manage.
@@ -127,8 +163,8 @@ takeaways:
 
 faq:
   - q: How many people always remember to take their medication?
-    a: In our 2026 survey of 236 people, 11% said they always remember to take their medication, and 30% said it varies a lot from day to day.
+    a: In Pillsette's 2026 survey of 236 people, 11% said they always remember to take their medication, and 30% said it varies a lot from day to day.
   - q: How many medications do people with complex regimens take?
     a: Half of the people we surveyed take 3 to 6 medications a day, and 29% take 7 or more.
   - q: Why do people miss doses?
-    a: The most common reasons were Work (leaving home early, busy schedules, childcare, tiredness after long days), Changes to routine (relocation of pill organizers, late rising from bed, changing work shifts), Frequency (multiple dosages a day requiring complex schedules, managing drugs for multiple conditions), Food (drugs that require food tend to go untaken when the patient does not have food readily available), and Focus (distractions, time blindness, thinking they already took it).
+    a: The most common reasons were work, changes to routine, how often doses are due, food requirements and focus.
