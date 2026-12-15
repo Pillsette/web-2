@@ -8,6 +8,7 @@ description: >-
 permalink: /survey/
 ---
 {%- assign s = site.data.survey -%}
+<link rel="stylesheet" href="{{ '/assets/css/survey-charts.css' | relative_url }}">
 <section class="wrap split" style="padding-top:96px;padding-bottom:72px;align-items:end;gap:48px 80px">
   <div class="stack">
     <p class="label">{{ s.label }}</p>
@@ -33,18 +34,18 @@ permalink: /survey/
     <h2 class="h" id="{{ sec.id }}-title" style="font-size:44px">{{ sec.title }}</h2>
     <div class="charts">
       {%- for c in sec.charts %}
-      <figure class="chart">
+      <figure class="chart{% if c.wide %} wide{% endif %}">
         <figcaption>{{ c.title }}</figcaption>
-        {%- if c.type == 'ranked' %}
-        <ol>{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ol>
-        {%- else %}
-        <div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px">
-          {%- for it in c.items %}
-          <div class="bar"><div class="lbl"><span>{{ it.label }}</span><strong>{{ it.value }}%</strong></div><div class="track"><div class="fill" style="width:{{ it.value }}%"></div></div></div>
-          {%- endfor %}
-        </div>
-        <table class="sr"><caption>{{ c.title }} ({{ s.respondents }} respondents)</caption><thead><tr><th scope="col">Answer</th><th scope="col">Share of respondents</th></tr></thead><tbody>{% for it in c.items %}<tr><td>{{ it.label }}</td><td>{{ it.value }}%</td></tr>{% endfor %}</tbody></table>
-        {%- endif %}
+        {%- case c.type -%}
+          {%- when 'hbar' -%}{% include charts/hbar.html chart=c %}
+          {%- when 'donut' -%}{% include charts/donut.html chart=c %}
+          {%- when 'treemap' -%}{% include charts/treemap.html chart=c %}
+          {%- when 'bubbles' -%}{% include charts/bubbles.html chart=c %}
+          {%- when 'cards' -%}{% include charts/cards.html chart=c %}
+          {%- when 'bars' -%}{% include charts/bars.html chart=c %}
+          {%- when 'vbar' -%}{% include charts/vbar.html chart=c %}
+        {%- endcase %}
+        {% include charts/table.html chart=c %}
         {%- if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
       </figure>
       {%- endfor %}
