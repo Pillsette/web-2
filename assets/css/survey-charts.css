@@ -1,0 +1,57 @@
+/* survey charts. Palette checked for colour-blind separation: red, dark, light.
+   Light fails contrast on white, so every mark is labelled and each chart has a data table. */
+.c-red{background:#DD5228;color:#fff}.c-dark{background:#8C3A16;color:#fff}.c-light{background:#F3B86E;color:var(--ink-strong)}.c-orange{background:var(--orange);color:var(--ink-strong)}
+.s-red{stroke:#DD5228}.s-dark{stroke:#8C3A16}.s-light{stroke:#F3B86E}
+.chart.wide{grid-column:1/-1}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.legend li,.dlegend li{display:flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.hbar{display:flex;flex-direction:column;gap:4px}
+.hrow{display:grid;grid-template-columns:minmax(90px,170px) 1fr;gap:14px;align-items:center;font-size:15px}
+.hl{text-align:right;color:var(--ink)}
+.htrack{position:relative;display:flex;align-items:center;min-height:30px;margin-right:40px}
+.hfill{height:26px;border-radius:0 4px 4px 0;min-width:4px;flex:none}
+.hv{position:absolute;top:50%;transform:translateY(-50%);margin-left:8px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.axis{margin:2px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.donut-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.donut{width:180px;height:180px;flex:none}
+.donut .seg{transition:stroke-width .15s}
+.donut .seg:hover{stroke-width:34}
+.donut .dv{font:700 30px Barlow,sans-serif;fill:var(--ink-strong)}
+.donut .dc{font:500 13px Inter,sans-serif;fill:var(--muted)}
+.donut-side{flex:1 1 160px}
+.dlegend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.dlegend .dl{flex:1}
+.dlegend strong{font-variant-numeric:tabular-nums}
+.treemap{display:flex;flex-direction:column;gap:2px;height:240px}
+.tm-row{display:flex;gap:2px;min-height:0}
+.tm{border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:14px;min-width:0;line-height:1.25}
+.tm strong{font:700 22px Barlow,sans-serif}
+.treemap > .tm strong{font-size:30px}
+.treemap > .tm span{font-size:18px;font-weight:600}
+.bubbles{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:200px}
+.bub-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bub{border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:600}
+.bub strong{display:block;font:700 18px Barlow,sans-serif}
+.bub-out{font-size:13px;color:var(--muted)}
+.drawbacks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.drawbacks li{background:var(--sand);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.drawbacks .dt{margin:0 0 4px;font-weight:700}
+.pill{display:block;background:#fff;border-left:4px solid #DD5228;border-radius:8px;padding:8px 12px;font-size:14px}
+@media (max-width:720px){
+  .hrow{grid-template-columns:96px 1fr;gap:10px;font-size:14px}
+  .donut{width:150px;height:150px}
+  .treemap{height:200px}
+}
+.charts{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.pbars{display:flex;flex-direction:column;gap:14px}
+.pbars .cnt{font-weight:500;color:var(--muted)}
+.vbar-wrap{display:flex;gap:12px;align-items:stretch}
+.vaxis{writing-mode:vertical-rl;transform:rotate(180deg);margin:0;font-size:13px;color:var(--muted);text-align:center;padding-bottom:28px}
+.vbar{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;height:260px}
+.vcol{display:flex;flex-direction:column;min-width:0}
+.vplot{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line)}
+.vfill{width:100%;max-width:96px;border-radius:4px 4px 0 0;min-height:4px}
+.vv{text-align:center;font-weight:700;font-size:14px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.vl{text-align:center;font-size:14px;margin-top:8px;line-height:1.2;height:2.4em}
+@media (max-width:720px){.vbar{gap:6px;height:220px}.vl{font-size:12px}}
