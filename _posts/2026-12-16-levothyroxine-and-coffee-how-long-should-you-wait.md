@@ -4,6 +4,7 @@ description: "Wait at least 60 minutes after taking levothyroxine before having 
 category: medication-tips
 author: Charles C.
 author_bio: Communications Specialist
+featured: true
 image: /assets/img/blog/levothyroxine-and-coffee.jpg
 image_alt: Woman in glasses sipping from a mug
 path: working-adults
