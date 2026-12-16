@@ -4,7 +4,6 @@ description: "Only 11% of the 236 people in Pillsette's 2026 survey always remem
 category: building-pillsette
 author: Pillsette team
 author_bio: The people building Pillsette in Toronto.
-featured: true
 summary:
   - Only 11% of the 236 people we surveyed always remember to take their medication.
   - Half take 3 to 6 medications a day, and 29% take 7 or more.
