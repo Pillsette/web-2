@@ -2,8 +2,11 @@
 title: "Levothyroxine and Coffee: How Long Should You Wait?"
 description: "Wait at least 60 minutes after taking levothyroxine before having coffee, and 30 to 60 minutes before eating. Here's why the wait matters, and how to make it easier."
 category: medication-tips
-author: Pillsette team
-author_bio: The people building Pillsette in Toronto.
+author: Charles C.
+author_bio: Communications Specialist
+image: /assets/img/blog/levothyroxine-and-coffee.jpg
+image_alt: Woman in glasses sipping from a mug
+path: working-adults
 sources:
   - title: Pillsette medication management survey
     url: /survey/
