@@ -34,6 +34,19 @@
   image: /assets/img/events/designto2027.png
   featured: true
 
+- id: patient-engagement-forum-2026
+  title: "Co-Designing with Future Users: Waitlists as Patient Engagement Infrastructure"
+  category: talk
+  label: Talk · Patient Engagement Forum
+  date: 2026-11-30
+  online: false
+  city: Toronto
+  description: >-
+    Chuma Asuzu, PhD, on how Pillsette turned its waitlist into ongoing patient
+    engagement: a survey, interviews, usability studies and a pilot program.
+  url: /approach/
+  image: ""
+
 # Copy this block for a webinar:
 # - id: lunchtime-webinar-example
 #   title: "Webinar title"
