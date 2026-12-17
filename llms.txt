@@ -11,6 +11,7 @@ Pillsette is a Toronto startup building medication management for people with co
 ## Key pages
 
 - [Survey results]({{ '/survey/' | absolute_url }}): {{ site.data.survey.respondents }} people surveyed, {{ site.data.survey.period }}. 11% always remember their medication; half take 3 to 6 medications a day and 29% take 7 or more; 3 in 5 take as-needed medication; two-thirds were asked to change a medication.
+- [Our approach]({{ '/approach/' | absolute_url }}): how Pillsette co-designs with patients and caregivers using the Double Diamond method: a survey (236 people) and interviews (103) are done, usability studies (64) are recruiting, and a pilot program (30) starts in 2027.
 - [Stories]({{ '/blog/' | absolute_url }}): interview lessons, event recaps and product development stories.
 - [Events]({{ '/events/' | absolute_url }}): signature events, webinars and events we attend.
 - [About and waitlist]({{ '/about/' | absolute_url }})
