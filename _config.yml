@@ -39,8 +39,8 @@ analytics:
 
 # ---------------- Waitlist (Loops) ----------------
 loops:
-  worker_url: https://pillsette-waitlist.winter-bush-ed4c.workers.dev/ 
-  turnstile_site_key: 0x4AAAAAAGzwgCBp4d6OMVwU 
+  worker_url: "https://pillsette-waitlist.winter-bush-ed4c.workers.dev/"
+  turnstile_site_key: "0x4AAAAAAGzwgCBp4d6OMVwU"
   user_group: "Website waitlist"
 
 
