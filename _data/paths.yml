@@ -23,6 +23,8 @@
   stat:
     value: "30%"
     text: of people we surveyed say remembering their medication varies a lot day to day. Work was the most common reason for missed doses.
+  approach_card: "Working adults with several chronic conditions"
+  shape_title: "How busy people shaped our scheduling"
   steps:
     - what-236-people-told-us-about-managing-medication
     - why-as-needed-medication-is-harder-to-track
@@ -49,6 +51,8 @@
   stat:
     value: "6.2%"
     text: of the 236 people in our survey were caregivers.
+  approach_card: "Caregivers tracking someone else's doses"
+  shape_title: "How caregivers shaped our alert design"
   steps:
     - what-236-people-told-us-about-managing-medication
     - why-as-needed-medication-is-harder-to-track
@@ -75,6 +79,8 @@
   stat:
     value: "29%"
     text: of people we surveyed take 7 or more medications every day.
+  approach_card: "Older adults who want to stay independent at home"
+  shape_title: "Why we made it portable for use around the house"
   steps:
     - designing-for-2030-at-designto
     - what-236-people-told-us-about-managing-medication
