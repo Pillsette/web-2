@@ -1,25 +1,26 @@
 {%- comment -%}
-  Loops waitlist form. Sends email, optional first name, and the source (page or path) to Loops.
+  Waitlist form. Sends email, optional first name, and the source (page or path) to our
+  Cloudflare Worker, which checks Turnstile and then adds the person to Loops.
   include.variant: "band" (email only, on red) or "card" (first name + email).
   include.source: optional override; otherwise the path id or page URL is used.
 {%- endcomment -%}
 {%- capture uid -%}wl-{{ include.variant }}{%- endcapture -%}
 <form class="js-waitlist{% if include.variant == 'card' %} signup-card{% endif %}" novalidate
-      data-endpoint="{% if site.loops.form_id != '' %}https://app.loops.so/api/newsletter-form/{{ site.loops.form_id }}{% endif %}"
+      data-endpoint="{{ site.loops.worker_url }}"
       data-source="{{ include.source | default: page.path_id | default: page.url }}">
-  <input type="hidden" name="userGroup" value="{{ site.loops.user_group }}">
-  {%- if site.loops.mailing_list_ids != "" %}<input type="hidden" name="mailingLists" value="{{ site.loops.mailing_list_ids }}">{% endif %}
   <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
   {%- if include.variant == 'card' %}
   <label for="{{ uid }}-name">First name (optional)<input class="input" id="{{ uid }}-name" type="text" name="firstName" autocomplete="given-name"></label>
   <label for="{{ uid }}-email">Email address<input class="input" id="{{ uid }}-email" type="email" name="email" autocomplete="email" required></label>
   <button class="btn btn-lg" type="submit">Join the waitlist</button>
+  {%- if site.loops.turnstile_site_key != "" %}<div class="cf-turnstile" data-sitekey="{{ site.loops.turnstile_site_key }}" data-appearance="interaction-only" data-size="flexible"></div>{% endif %}
   <p class="form-msg" role="status" aria-live="polite"></p>
   <p class="fine">We'll email you to confirm. Unsubscribe any time. <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
   {%- else %}
   <label class="sr" for="{{ uid }}-email">Email address</label>
   <input class="input" id="{{ uid }}-email" type="email" name="email" placeholder="Email address" autocomplete="email" required>
   <button class="btn" type="submit">Join the waitlist</button>
+  {%- if site.loops.turnstile_site_key != "" %}<div class="cf-turnstile" data-sitekey="{{ site.loops.turnstile_site_key }}" data-appearance="interaction-only" data-size="flexible"></div>{% endif %}
   {%- endif %}
 </form>
 {%- if include.variant != 'card' %}<p class="form-msg" role="status" aria-live="polite"></p>{% endif %}
