@@ -38,11 +38,11 @@ analytics:
   require_consent: false  # show a small banner; tags load only after "Accept"
 
 # ---------------- Waitlist (Loops) ----------------
-# Loops > Forms > Settings > Form Endpoint. Paste only the ID at the end of the URL.
 loops:
-  form_id: cmqy0iekz050z0jwxsczadvz5            # e.g. clxxxxxxxxxxxxxxxxxxxxxxx
+  worker_url: https://pillsette-waitlist.winter-bush-ed4c.workers.dev/ 
+  turnstile_site_key: 0x4AAAAAAGzwgCBp4d6OMVwU 
   user_group: "Website waitlist"
-  mailing_list_ids: ""   # optional, comma separated public list IDs
+
 
 # ---------------- Content ----------------
 permalink: /blog/:title/
