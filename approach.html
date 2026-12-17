@@ -1,0 +1,119 @@
+---
+layout: default
+title: "Our approach: designing Pillsette with the people who will use it"
+description: >-
+  How Pillsette co-designs medication management with patients and caregivers:
+  a survey of 236 people, 103 interviews, usability studies and a pilot program,
+  using the Double Diamond design method.
+permalink: /approach/
+# Link for the "See the poster (PDF)" button. Delete this line to hide the button.
+poster_pdf: /assets/docs/pillsette-co-design-poster-2026.pdf
+---
+<section class="ap-hero">
+  <div class="wrap stack" style="gap:28px">
+    <p class="label">Our approach</p>
+    <h1 class="h">We design Pillsette with the people who will use it.</h1>
+    <p class="lead">We can't show you the product yet. We can show you how we're building it: four rounds of research with people from our waitlist, and every round changes what we make.</p>
+    <div class="btn-row">
+      <a class="btn" href="#take-part">Join a usability study</a>
+      <a class="btn2" href="#speak">Invite us to speak</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-b" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="stack" style="gap:12px"><p class="label">Who it's for</p><h2 class="h h2" id="who-title">People with more than a few pills to keep track of</h2></div>
+    <div class="ap-paths">
+      {%- for p in site.data.paths %}
+      <a class="ap-path" href="{{ '/paths/' | append: p.id | append: '/' | relative_url }}">
+        <span class="n">{{ p.number }}</span>
+        <span class="t">{{ p.approach_card | default: p.title }}</span>
+        <span class="more">Read the path →</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="ap-text">Medication management is not a one-size-fits-all experience. People's routines, responsibilities, living situations and support networks differ. A design that works for one person may create friction for another. We involve patients and caregivers early so that different perspectives can shape the questions we ask and the choices we make.</p>
+  </div>
+</section>
+
+<section class="ap-how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="stack" style="gap:12px"><p class="label">How we design</p><h2 class="h h2" id="how-title">Four rounds of co-design, from waitlist to pilot</h2></div>
+
+    {%- comment -%} Desktop and tablet: the double diamond. Screen readers use the list below instead. {%- endcomment %}
+    <div class="ap-diagram" aria-hidden="true">
+      <div class="ap-stages">
+        <div class="ap-stage" style="left:12.6%"><b>Survey</b><span class="muted">236 people</span><span class="tag done">✓ Done</span></div>
+        <div class="ap-stage" style="left:38.5%"><b>Interviews</b><span class="muted">103 people</span><span class="tag done">✓ Done</span></div>
+        <div class="ap-stage" style="left:63.3%"><b>Usability study</b><span class="muted">64 people</span><span class="tag now">● Now recruiting</span></div>
+        <div class="ap-stage" style="left:89.2%"><b>Pilot program</b><span class="muted">30 people</span><span class="tag next">Starts 2027</span></div>
+      </div>
+      <div class="ap-diamond">
+        <img src="{{ '/assets/img/double-diamond.png' | relative_url }}" alt="" width="2105" height="1330">
+        <span class="in" style="left:14.5%">Who's affected and where it hurts</span>
+        <span class="in" style="left:36%">Lived experience in people's own words</span>
+        <span class="in" style="left:64%">Hands-on feedback, how it feels to use</span>
+        <span class="in" style="left:86.5%">Long-term use at home</span>
+        <span class="req">Product requirements</span>
+      </div>
+    </div>
+
+    {%- comment -%} Phones see this list. On larger screens it is hidden visually but still read by screen readers. {%- endcomment %}
+    <ol class="ap-steps">
+      <li><div class="rail"><span class="mk"></span><span class="ln"></span></div><div class="body"><b>Survey</b><span class="muted">236 people</span><span>Who's affected and where it hurts</span><span class="tag done">✓ Done</span></div></li>
+      <li><div class="rail"><span class="mk"></span><span class="ln"></span></div><div class="body"><b>Interviews</b><span class="muted">103 people</span><span>Lived experience in people's own words</span><span class="tag done">✓ Done</span></div></li>
+      <li><div class="rail"><span class="mk now"></span><span class="ln dash"></span></div><div class="body"><b>Usability study</b><span class="muted">64 people</span><span>Hands-on feedback, how it feels to use</span><span class="tag now">● Now recruiting</span></div></li>
+      <li><div class="rail"><span class="mk next"></span></div><div class="body"><b>Pilot program</b><span class="muted">30 people</span><span>Long-term use at home</span><span class="tag next">Starts 2027</span></div></li>
+      <li class="reqm">Product requirements, updated after every round</li>
+    </ol>
+
+    <p class="ap-text">We use the Double Diamond design method. The first diamond finds the right problem: a survey, then interviews. The second finds the right solution: hands-on usability sessions, then a pilot at home. We update our product requirements after every round. Everyone who takes part comes from our waitlist, and we invite new people to each round so we keep hearing fresh perspectives.</p>
+  </div>
+</section>
+
+<section class="section" id="feedback" aria-labelledby="fb-title">
+  <div class="wrap">
+    <div class="stack" style="gap:12px"><p class="label">What changed because of you</p><h2 class="h h2" id="fb-title">Feedback that shaped the product</h2></div>
+    <div class="ap-changes">
+      <div class="ap-change"><h3>The device's shape and size</h3><p class="muted">People wanted to carry it from room to room, so we made it portable for use around the house.</p></div>
+      <div class="ap-change"><h3>How doses are scheduled</h3><p class="muted">People wanted to change their schedule at short notice, so updating it is quick.</p></div>
+      <div class="ap-change"><h3>How caregivers get alerted</h3><p class="muted">People wanted to choose how long to wait before a caregiver is notified, so that window is adjustable.</p></div>
+    </div>
+    <div class="ap-stats">
+      <div class="ap-stat red"><p class="h" aria-hidden="true">5+</p><p><span class="sr">5 or more </span>updates to our product requirements, one or more after every round</p></div>
+      <div class="ap-stat sand"><p class="h" aria-hidden="true">65%</p><p><span class="sr">65% </span>of waitlist emails get opened, 2.8 times the industry average</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-sand ap-join" id="take-part" aria-labelledby="tp-title">
+  <div class="wrap">
+    <div class="stack" style="gap:12px"><p class="label">Take part</p><h2 class="h h2" id="tp-title">Help us get it right</h2></div>
+    <div class="ap-studies">
+      <div class="ap-study"><span class="tag now">● Now recruiting</span><h3>Usability study</h3><p>Try early versions and tell us what works. Sessions are virtual or in person.</p></div>
+      <div class="ap-study"><span class="tag next">Starts 2027</span><h3>Pilot program</h3><p>Use Pillsette at home for three months, with a short survey before and after.</p></div>
+    </div>
+    {% include waitlist-form.html variant="band" source="approach" %}
+    <p class="ap-note">Everyone on the waitlist is invited to studies as spots open. You choose which ones to join.</p>
+  </div>
+</section>
+
+<section class="section" id="speak" aria-labelledby="speak-title">
+  <div class="wrap split">
+    <div class="stack" style="gap:20px">
+      <p class="label">Talks</p>
+      <h2 class="h h2" id="speak-title">Invite us to speak</h2>
+      <p style="margin:0;font-size:19px">We share this method with patient groups, health teams and design schools: how a waitlist can become ongoing patient engagement, not a one-off survey.</p>
+      <div class="btn-row">
+        <a class="btn" href="mailto:{{ site.email }}?subject=Speaking%20request">Request a talk</a>
+        {%- if page.poster_pdf %}<a class="btn2" href="{{ page.poster_pdf | relative_url }}">See the poster (PDF)</a>{% endif %}
+      </div>
+    </div>
+    <div class="ap-talk">
+      <p class="label" style="color:var(--muted)">Recently</p>
+      <h3>Co-Designing with Future Users: Waitlists as Patient Engagement Infrastructure</h3>
+      <p class="muted">Chuma Asuzu, PhD · Patient Engagement Forum, Toronto · November 30, 2026</p>
+    </div>
+  </div>
+</section>
