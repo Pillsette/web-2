@@ -37,6 +37,17 @@ layout: default
       {%- endif %}
     </li>
     {%- endfor %}
+    {%- if path.shape_title %}
+    {%- assign last = path.steps | size | plus: 1 -%}
+    {%- capture n -%}{% if last < 10 %}0{% endif %}{{ last }}{%- endcapture %}
+    <li>
+      <a class="row shape" href="{{ '/approach/' | relative_url }}#feedback">
+        <p class="h num">{{ n }}</p>
+        <div class="body"><p class="label">You can shape this</p><h3>{{ path.shape_title }}</h3></div>
+        <p class="meta">Our approach →</p>
+      </a>
+    </li>
+    {%- endif %}
   </ol>
 </section>
 
