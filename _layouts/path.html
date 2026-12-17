@@ -9,7 +9,7 @@ layout: default
     <p class="small" style="margin:0"><a href="{{ '/' | relative_url }}">Home</a> / {{ path.title }}</p>
     <p class="label">Path {{ path.number }} · {{ path.label }}</p>
     <h1 class="h">{{ path.title }}</h1>
-    <p class="lead muted">{{ path.intro }} {% if step_count > 1 %}{{ step_count }} short reads, about {{ total_min }} minutes.{% endif %}</p>
+    <!-- <p class="lead muted">{{ path.intro }} {% if step_count > 1 %}{{ step_count }} short reads, about {{ total_min }} minutes.{% endif %}</p> -->
     <a class="btn btn-lg self-start" href="#start">Start reading</a>
   </div>
   {%- if path.image %}
