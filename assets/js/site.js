@@ -109,7 +109,9 @@
     var msg = form.querySelector('.form-msg') || form.nextElementSibling;
     var email = form.querySelector('input[type="email"]');
     var btn = form.querySelector('button[type="submit"]');
+    var widget = form.querySelector('.cf-turnstile');
     var say = function (text) { if (msg) msg.textContent = text; };
+    var resetCheck = function () { if (widget && window.turnstile) { try { turnstile.reset(widget); } catch (e) {} } };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.company && form.company.value) return; // spam trap
@@ -120,17 +122,19 @@
       if (!endpoint) { say('The waitlist is not connected yet. Please email hello@pillsette.com to join.'); return; }
       var last = Number(store.get('ps_wl_time') || 0);
       if (Date.now() - last < 60000) { say('Too many signups. Please try again in a minute.'); return; }
+      var tokenInput = form.querySelector('[name="cf-turnstile-response"]');
+      var token = tokenInput ? tokenInput.value : '';
+      if (widget && !token) { say('Checking you are not a bot. Please try again in a few seconds.'); return; }
       var body = new URLSearchParams();
       body.set('email', email.value.trim());
       var first = form.querySelector('[name="firstName"]');
       if (first && first.value.trim()) body.set('firstName', first.value.trim());
       body.set('source', source);
-      ['userGroup', 'mailingLists'].forEach(function (n) { var i = form.querySelector('[name="' + n + '"]'); if (i && i.value) body.set(n, i.value); });
+      body.set('cf-turnstile-response', token);
       btn.disabled = true; say('Sending…');
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
         .then(function (res) {
-          if (res.status === 429) throw new Error('Too many signups. Please try again in a minute.');
-          return res.json().then(function (data) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
             if (!res.ok || !data.success) throw new Error(data.message || 'Something went wrong. Please try again.');
           });
         })
@@ -141,7 +145,7 @@
           track(source);
         })
         .catch(function (err) { say(err.message && err.message.indexOf('fetch') === -1 ? err.message : 'Something went wrong. Please try again.'); })
-        .then(function () { btn.disabled = false; });
+        .then(function () { btn.disabled = false; resetCheck(); });
     });
   });
 })();
