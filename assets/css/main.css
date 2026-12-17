@@ -370,3 +370,7 @@ section{scroll-margin-top:16px}
   .ap-join .input{flex:none;width:100%}
   .ap-marks{gap:8px}.ap-marks li{width:72px;font-size:13px}
 }
+
+/* Turnstile bot check: hidden unless Cloudflare needs the visitor to tick a box */
+.cf-turnstile{width:100%;flex:1 1 100%}
+.join .cf-turnstile{display:flex;justify-content:center}
