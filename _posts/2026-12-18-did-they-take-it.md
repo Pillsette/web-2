@@ -5,6 +5,7 @@ category: medication-tips
 author: Pillsette team
 author_bio: The people building Pillsette in Toronto.
 image: /assets/img/blog/loving-gaze.jpg
+image_alt: Caregiver looking at older adult
 path: caregivers
 summary:
   - When care is shared, it can be hard to know whether a dose was already taken.
