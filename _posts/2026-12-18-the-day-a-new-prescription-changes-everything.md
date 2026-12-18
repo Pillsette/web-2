@@ -2,8 +2,9 @@
 title: "The day a new prescription changes everything"
 description: "You can leave an appointment with clear instructions and still need a plan for fitting them into the household routine. How caregivers can handle a medication change."
 category: medication-tips
-author: Charles C.
-author_bio: Communications Specialist
+author: Pillsette team
+author_bio: The people building Pillsette in Toronto.
+image: /assets/img/blog/new-meds.jpg
 path: caregivers
 summary:
   - About two-thirds of the 236 people in our 2026 survey had been asked to start, stop or change a medication.
