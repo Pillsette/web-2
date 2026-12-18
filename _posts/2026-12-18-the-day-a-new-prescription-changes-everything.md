@@ -5,6 +5,7 @@ category: medication-tips
 author: Pillsette team
 author_bio: The people building Pillsette in Toronto.
 image: /assets/img/blog/new-meds.jpg
+image_alt: Pills in the palm of a person's hand
 path: caregivers
 summary:
   - About two-thirds of the 236 people in our 2026 survey had been asked to start, stop or change a medication.
