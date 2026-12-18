@@ -3,7 +3,8 @@ title: "Did they take it?"
 description: "When you support a loved one's medication and care is shared, the hardest question can be knowing what has already happened. A clear, shared handover can help."
 category: medication-tips
 author: Pillsette team
-author_bio: The team building Pillsette in Toronto.
+author_bio: The people building Pillsette in Toronto.
+image: /assets/img/blog/loving-gaze.jpg
 path: caregivers
 summary:
   - When care is shared, it can be hard to know whether a dose was already taken.
