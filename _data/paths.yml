@@ -53,10 +53,10 @@
     text: of the 236 people in our survey were caregivers.
   approach_card: "Caregivers tracking someone else's doses"
   shape_title: "How caregivers shaped our alert design"
-  steps:
-    - what-236-people-told-us-about-managing-medication
+    steps:
+    - did-they-take-it
     - why-as-needed-medication-is-harder-to-track
-    - designing-for-2030-at-designto
+    - the-day-a-new-prescription-changes-everything
   events_heading: Events for caregivers
   events: [signature, webinar]
   faq:
