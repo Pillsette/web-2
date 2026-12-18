@@ -13,8 +13,6 @@ summary:
   - If the record is unclear, do not guess or give an extra dose. Ask a pharmacist or the prescriber.
 ---
 
-*When you support your loved one's medication, the hardest question can be knowing what has already happened.*
-
 You arrive to help your parent with the evening routine. The medication organizer is open on the counter, but you cannot tell whether the afternoon dose was already taken. Your sibling usually visits earlier in the day. They are not answering their phone, and you do not want to give a dose twice. You also do not want to leave out something that was meant to be taken.
 
 When you are helping someone with medication, "Did you take it?" is not always easy to answer. They may not remember, you may not have been there, or another family member may have handled the routine. The uncertainty can sit with you long after the visit ends.
