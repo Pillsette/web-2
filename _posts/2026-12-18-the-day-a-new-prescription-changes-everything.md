@@ -16,8 +16,6 @@ sources:
     url: /survey/
 ---
 
-*You can leave an appointment with clear instructions and still need a plan for fitting those instructions into the rest of the household routine.*
-
 You get home from an appointment with a new prescription and a change to an existing medication. Your loved one is tired and wants to sit down. You are looking at the organizer, the list on the fridge and the reminder schedule on your phone. You know the routine needs to change, but you do not want to update the wrong thing or overlook an instruction.
 
 You may also be thinking about the other people who help. Your sibling visits tomorrow. A neighbour sometimes checks in. Someone may need to pick up the new prescription. The change is not only about what goes into the organizer; it affects how everyone understands the plan.
